@@ -17,6 +17,8 @@ export const CONFIG = {
   waysideStructures: true,
   /** Blocks from the world spawn to the starting village. */
   villageDistance: [56, 150],
+  /** Blocks around Clearwater Village that always count as Mortal Territories, so a new player is never born among wolves. */
+  cradleRadius: 300,
   /** Print diagnostics to the content log. */
   debug: false,
 };

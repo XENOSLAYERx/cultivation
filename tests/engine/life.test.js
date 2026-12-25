@@ -1,0 +1,43 @@
+// Ordinary life: arriving, dying, resting, trading, wagers, waypoints, gear, resource gathering, spawns by region.
+import { ItemStack } from "@minecraft/server";
+import { world, system, sleep, check, log, run, bot, arena, data } from "./harness.js";
+import { PART } from "./part.js";
+import { auto } from "../ui/forms.js";
+import { codex, equip, rescue } from "../ui/codex.js";
+import { talkTo } from "../ui/talk.js";
+import { touch, save, worldData } from "../core/store.js";
+import { V, hpOf, alive, now } from "../core/util.js";
+import { give, giveStones, purse, count, bag } from "../core/inv.js";
+import { stats } from "../core/stats.js";
+import { learnTech, learnMethod, gainCp, costOf } from "../systems/progress.js";
+import { isBuilt, arrival, npcHome } from "../world/sites.js";
+import { partyIds, tradeOf } from "../systems/social.js";
+import { CONFIG } from "../core/config.js";
+CONFIG.spawnCapWorld = 0;
+const findItem = (p, f) => { const c = bag(p); for (let i = 0; i < c.size; i++) { const s = c.getItem(i); if (s && f(s)) return i; } return undefined; };
+const over = () => world.getDimension("overworld"); const strip = (s) => String(s).replace(/§./g, "");
+async function village() { let t = 0; while (!isBuilt("clearwater") && t < 900) { await sleep(20); t += 20; } return arrival("clearwater"); }
+/** Presses named buttons per player, in order; other pages are closed. */
+function plan(map) { auto.answer = (p, f) => { const L = map[p.name]; if (!L?.length) return undefined; const w = L.shift(); if (typeof w === "function") return w(f); const i = (f.rows ?? []).findIndex((r) => strip(r).startsWith(w)); if (i < 0) log("MISSED", p.name, w, "on", strip(f.title), (f.rows ?? f.fields ?? []).map(strip)); return i < 0 ? undefined : i; }; }
+async function death() {
+  const a = await arena(); a.dim.runCommand("gamerule doimmediaterespawn true"); a.dim.runCommand("gamerule naturalregeneration false"); const p = await bot("Mortal", a), d = data(p); await sleep(60); check("starter Codex", count(p, "codex") === 1); d.core.examined = true; d.core.root = "wood"; d.core.r = 2; d.core.s = 4; learnMethod(p, "breath_of_dawn", true); touch(p, "core"); d.rt.statDirty = true; await sleep(30); const st = stats(p), h = hpOf(p); check("a stronger body", h.max >= 20 + st.hpBonus - 4 && st.hpBonus > 0, `${h.max} bonus ${st.hpBonus}`); d.core.cp = costOf(d.core) * 0.8; const cp0 = d.core.cp, inj0 = d.core.inj; h.set(3); await sleep(100); check("the body mends slowly", hpOf(p).cur > 3, hpOf(p).cur.toFixed(1));
+  p.kill(); await sleep(20); p.respawn(); await sleep(50); check("alive again", alive(p)); check("codex survives", count(p, "codex") === 1, count(p, "codex")); check("death costs a little, never a stage", d.core.s === 4 && d.core.r === 2 && d.core.cp < cp0 && d.core.cp >= cp0 - costOf(d.core) * 0.13, `${cp0.toFixed(0)} -> ${d.core.cp.toFixed(0)}`); check("an injury follows", d.core.inj > inj0, d.core.inj); const i1 = d.core.inj; await sleep(200); check("injuries heal with time", d.core.inj < i1, `${i1} -> ${d.core.inj}`); check("strength is back after death", hpOf(p).max > 20, hpOf(p).max);
+  const slot = findItem(p, (i) => i.typeId === "poti:codex"); check("codex found by search", slot !== undefined); save(p); await sleep(3); check("saved", String(p.getDynamicPropertyIds().length) !== "0", p.getDynamicPropertyIds().join()); check("save fits", p.getDynamicPropertyIds().every((k) => String(p.getDynamicProperty(k)).length < 32000));
+  // treasures
+  give(p, "soul_bell", 1); equip(p, "soul_bell"); check("treasure worn", d.gear.art.includes("soul_bell")); p.teleport({ ...a.c, x: a.c.x + 9 }); await sleep(5); rescue(p); await sleep(60); check("the road home", V.dist(p.location, a.c) > 12, JSON.stringify(V.floor(p.location))); void gainCp; void learnTech;
+}
+async function pair() {
+  const a = await arena(); const p = await bot("Ada", a), q = await bot("Bo", { dim: a.dim, c: V.add(a.c, { x: 3, y: 0, z: 0 }) }); for (const x of [p, q]) { const c = data(x).core; c.examined = true; c.root = "fire"; c.r = 3; c.s = 2; learnMethod(x, "breath_of_dawn", true); touch(x, "core"); } giveStones(p, 100); giveStones(q, 100); await sleep(30); check("saves are separate", data(p) !== data(q) && data(p).core !== data(q).core);
+  const total = purse(p) + purse(q), S = "Fellow Cultivators"; const seen = { Ada: [], Bo: [] }; const go = async (map) => { plan(map); await Promise.all([p, q].filter((x) => map[x.name]).map((x) => codex(x))); await sleep(8); }; void seen;
+  await go({ Ada: [S, "Bo", "Invite to party"] }); await go({ Bo: [S, "Join Ada"] }); check("party of two", partyIds(p).has(q.id) && partyIds(q).has(p.id));
+  bag(p).addItem(new ItemStack("minecraft:diamond", 5)); await go({ Ada: [S, "Bo", "Trade"] }); check("a trade opens", !!tradeOf(p) && tradeOf(p) === tradeOf(q));
+  await go({ Ada: [S, "Open the trade", "Add an item", (f) => f.rows.findIndex((r) => /diamond/i.test(r)), () => [3], undefined] }); await go({ Bo: [S, "Open the trade", "Offer spirit stones", () => [40], undefined] }); log("table", JSON.stringify(tradeOf(p)?.offer)); await go({ Ada: [S, "Open the trade", "Agree"] }); await go({ Bo: [S, "Open the trade", "Agree"] }); check("trade is fair", count(q, "minecraft:diamond") === 3 && count(p, "minecraft:diamond") === 2 && purse(p) === 140 && purse(q) === 60, `${count(p, "minecraft:diamond")}/${count(q, "minecraft:diamond")} ${purse(p)}/${purse(q)}`); check("stones conserved", purse(p) + purse(q) === total); check("trade closed", !tradeOf(p));
+  await go({ Ada: [S, "Bo", "Trade"] }); await go({ Ada: [S, "Open the trade", "Add an item", (f) => f.rows.findIndex((r) => /diamond/i.test(r)), () => [2], undefined] }); bag(p).setItem(findItem(p, (i) => i.typeId === "minecraft:diamond"), undefined); await go({ Ada: [S, "Open the trade", "Agree"] }); await go({ Bo: [S, "Open the trade", "Agree"] }); check("a vanished item cannot be sold", count(q, "minecraft:diamond") === 3 && purse(p) === 140);
+  await go({ Bo: [S, "Ada", "Challenge", () => [50]] }); await go({ Ada: [S, "Accept Bo"] }); check("the stake is on the table", purse(p) === 90 && purse(q) === 10, `${purse(p)}/${purse(q)}`); for (let i = 0; i < 40 && !data(p).rt.duel?.live; i++) await sleep(5); check("the duel begins", !!data(p).rt.duel?.live); hpOf(q).set(2); q.applyDamage(50, { cause: "entityAttack", damagingEntity: p }); await sleep(60); check("nobody dies", alive(q) && alive(p)); check("the winner takes the stake", purse(p) === 190 && purse(q) === 10, `${purse(p)}/${purse(q)}`); check("duel is over", !data(p).rt.duel && !data(q).rt.duel);
+  auto.answer = null;
+}
+async function shop() {
+  const c = await village(); const p = await bot("Buyer", { dim: over(), c }); await sleep(80); const d = data(p); const seen = []; for (const id of ["granny_mo", "bounty_clerk", "merchant_fu"].filter((x) => x !== "bounty_clerk")) { const m0 = 4000; giveStones(p, m0 - purse(p)); d.core.examined = true; d.core.r = 3; touch(p, "core"); let step = 0; auto.answer = (_, f) => { const rows = (f.rows ?? []).map(strip); if (step === 0) { const i = rows.findIndex((r) => /wares|for sale|Buy|buy|Trade|shop|goods/i.test(r)); step = i >= 0 ? 1 : 9; if (i < 0) log(id, "front", rows); return i < 0 ? undefined : i; } if (step === 1) { step = 2; seen.push(id + ": " + rows.slice(0, 3).join(" / ")); log(id, "stock", rows); return rows.findIndex((r) => !/^Sell|Back/.test(r)); } if (step === 2) { step = 3; log(id, strip(f.title), rows.length ? rows : f.fields); if (f.fields) return f.values ?? undefined; const i = rows.findIndex((r) => /^Buy|^Yes|^Take|^One/i.test(r)); return i < 0 ? 0 : i; } return undefined; }; const e0 = bag(p).emptySlotsCount; await talkTo(p, id); await sleep(5); check("buys from " + id, purse(p) < m0, `${m0} -> ${purse(p)}, slots ${e0} -> ${bag(p).emptySlotsCount}, step ${step}`); } log("shops", seen); auto.answer = null;
+  const h = npcHome("elder_wen"); p.teleport({ x: h.loc.x + 1.6, y: h.loc.y, z: h.loc.z + 0.6 }); await sleep(30); const E = over().getEntities({ type: "poti:npc", tags: ["npc_elder_wen"] })[0]; check("Elder Wen stands", !!E); let opened = ""; auto.answer = (_, f) => { opened = strip(f.title); return undefined; }; if (E) { p.lookAtEntity(E); await sleep(3); await sleep(5); } /* Touching is checked with a real network client: simulated players raise no interaction events. */ opened = ""; const slot = findItem(p, (i) => i.typeId === "poti:codex"); if (slot !== undefined) { p.selectedSlotIndex = slot; await sleep(3); p.useItemInSlot(slot); await sleep(20); } check("using the Codex opens it", opened !== "", `${opened} slot ${slot}`); void now; void worldData; void system;
+}
+run("life" + PART, async () => { await [death, pair, shop][PART](); });

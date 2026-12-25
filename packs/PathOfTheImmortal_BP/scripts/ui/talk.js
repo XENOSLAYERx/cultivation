@@ -3,7 +3,7 @@ import { world } from "@minecraft/server";
 import { data, touch, worldData } from "../core/store.js";
 import { stats, buff, BODY_LAYERS, intentLevel, bodyCost } from "../core/stats.js";
 import { emit } from "../core/bus.js";
-import { guard, later, ok, pick, dayCount, hash, hashInt, V, now, hpOf, chance } from "../core/util.js";
+import { guard, soon, later, ok, pick, dayCount, hash, hashInt, V, now, hpOf, chance } from "../core/util.js";
 import { soundTo, animate, particle, healBurst } from "../core/fx.js";
 import { NPC, RIDDLES } from "../data/npcs.js";
 import { QUEST, QUESTS } from "../data/quests.js";
@@ -149,6 +149,6 @@ async function room(p, n, line) {
 }
 async function topics(p, n, back) { await menu(p, { title: "§8" + n.name, back, body: "§7What would you like to ask about?", rows: n.topics.map(([label, text]) => ({ text: label, icon: "talk", do: () => read(p, "§8" + label, quote(n, text), () => topics(p, n, back)) })) }); }
 export function startTalk() {
-  world.afterEvents.playerInteractWithEntity.subscribe(guard("talk", (ev) => { const e = ev.target, p = ev.player; if (!ok(e) || e.typeId !== "poti:npc") return; const id = npcId(e); if (!id) return; const d = data(p); if (now() - (d.rt.talkTick ?? -99) < 8 || d.rt.menu) return; d.rt.talkTick = now(); if (now() - d.rt.combatAt < 60) { tip(p, "§7This is not the moment for conversation."); return; } try { e.playAnimation("animation.poti.human.talk", { blendOutTime: 0.3 }); } catch { /* fine */ } openSoon(p, () => talkTo(p, id)); }));
+  world.beforeEvents.playerInteractWithEntity.subscribe((ev) => { const e = ev.target, p = ev.player; if (e?.typeId !== "poti:npc") return; ev.cancel = true; soon(() => { if (!ok(e) || !ok(p)) return; const id = npcId(e); if (!id) return; const d = data(p); if (now() - (d.rt.talkTick ?? -99) < 8 || d.rt.menu) return; d.rt.talkTick = now(); if (now() - d.rt.combatAt < 60) { tip(p, "§7This is not the moment for conversation."); return; } try { e.playAnimation("animation.poti.human.talk", { blendOutTime: 0.3 }); } catch { /* fine */ } openSoon(p, () => talkTo(p, id)); }, "talk"); });
 }
 void QUESTS; void HERBS; void WEAPON; void RECIPE; void worldData; void stats; void buff; void mySect; void npcHome; void siteAt; void artOf;

@@ -44,7 +44,7 @@ const TWIST = {
   enrage: { cd: 12, range: 20, run: (K) => { const h = hpOf(K.e); if (h.cur / h.max > 0.6) return; effect(K.e, "speed", 200, 1); effect(K.e, "strength", 200, 1); K.S("wolf_howl", null, 1.2, 0.8); K.P("flame", K.here(), { radius: 1.2, color: "fire" }); } },
   vanish: A.vanish, drain: { ...A.blood_drain, cd: 8 },
   summon: { cd: 16, range: 18, run: (K) => { const type = K.e.typeId; if (K.dim.getEntities({ type, location: K.here(), maxDistance: 24 }).length > 4) return; K.S("war_drum", null, 1); for (let i = 0; i < 2; i++) { const f = profile(K.e); spawnFoe(type, K.dim, grounded(K.dim, V.ring(K.here(), 3, rand(360))), f.r, Math.max(1, f.s - 3), { elite: "summon", hp: 0.45 }); } } },
-  clone: { cd: 18, range: 18, run: (K, t) => { K.S("fox_cry", null, 1); K.P("mirror", K.here(), {}); const f = profile(K.e); for (let i = 0; i < 2; i++) spawnFoe(K.e.typeId, K.dim, grounded(K.dim, V.ring(t.location, 5, rand(360))), f.r, f.s, { elite: "summon", hp: 0.12, atk: 0.5 }); K.blink(V.ring(t.location, 6, rand(360))); } },
+  clone: { cd: 18, range: 18, run: (K, t) => { K.S("fox_cry", null, 1); K.P("ring_wave", K.here(), { color: "water", radius: 2 }); const f = profile(K.e); for (let i = 0; i < 2; i++) spawnFoe(K.e.typeId, K.dim, grounded(K.dim, V.ring(t.location, 5, rand(360))), f.r, f.s, { elite: "summon", hp: 0.12, atk: 0.5 }); K.blink(V.ring(t.location, 6, rand(360))); } },
   shield: { cd: 15, range: 18, run: (K) => { effect(K.e, "resistance", 100, 2); effect(K.e, "regeneration", 100, 1); K.M("bell", K.here(), { size: 1.2, life: 5, color: "yang", must: true }); K.S("temple_bell", null, 0.8); } },
 };
 export const ABILITIES = A;

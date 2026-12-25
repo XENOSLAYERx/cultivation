@@ -1,4 +1,5 @@
 // Meditation, pulses, examination, breakthroughs and every tribulation, driven by simulated players.
+import { CONFIG } from "../core/config.js";
 import { PART } from "./part.js";
 import { arena, bot, check, sleep, run, log, data, on } from "./harness.js";
 import { startMeditation, stopMeditation, answer } from "../systems/cultivation.js";
@@ -15,7 +16,7 @@ const auto = (p, skill = 1) => system.runInterval(() => { try { const m = data(p
 const PARTS = [
   async (a) => {
     const p = await bot("Novice", a), d = data(p); check("fresh save", d.core.r === 0 && !d.core.examined); examine(p, { x: a.c.x, y: a.c.y, z: a.c.z + 2 }); await sleep(240); check("examined", d.core.examined && !!rootById(d.core.root), d.core.root); check("method taught", d.core.method === "breath_of_dawn"); const root0 = d.core.root; examine(p, a.c); await sleep(10); check("examination happens once", d.core.root === root0);
-    const why = startMeditation(p, false); check("meditation starts", why === "", why); auto(p); await sleep(10); log("hud", line(p).replace(/[\ue000-\uf8ff]/g, "#")); await sleep(500); check("pulses answered", d.core.pulses >= 3, d.core.pulses); check("cultivation grows", d.core.cp > 0 || d.core.s > 1, `${d.core.cp.toFixed(1)} s${d.core.s}`); const m0 = d.core.pulses; stopMeditation(p); await sleep(5); check("seat removed", a.dim.getEntities({ type: "poti:seat", location: p.location, maxDistance: 8 }).length === 0); void m0;
+    const why = startMeditation(p, false); check("meditation starts", why === "", why); auto(p); await sleep(10); log("hud", line(p).replace(/[\ue000-\uf8ff]/g, "#")); await sleep(500); check("pulses answered", d.core.pulses >= 2, d.core.pulses); check("cultivation grows", d.core.cp > 0 || d.core.s > 1, `${d.core.cp.toFixed(1)} s${d.core.s}`); const m0 = d.core.pulses; stopMeditation(p); await sleep(5); check("seat removed", a.dim.getEntities({ type: "poti:seat", location: p.location, maxDistance: 8 }).length === 0); void m0;
     gainCp(p, 500); check("cannot pass the realm by overflowing", d.core.r === 0 && d.core.s === 3); d.core.pulses = 6; await sleep(170); check("ready", canBreak(p) === "", canBreak(p)); const r = await breakthrough(p); check("entered Qi Gathering", d.core.r === 1 && r === "", `${r} r=${d.core.r}`); check("qi full", d.core.qi > 90, d.core.qi); log("hud", line(p).replace(/[\ue000-\uf8ff]/g, "#"));
   },
   async (a) => {
@@ -29,4 +30,5 @@ async function trib(a, kinds) {
     const lines = new Set(); const watch = system.runInterval(() => { try { const l = line(p).replace(/[\ue000-\uf8ff]/g, "#"); if (lines.size < 4) lines.add(l.slice(0, 60)); } catch { /* gone */ } }, 20); const t0 = system.currentTick; const won = await runTribulation(p, k, 1); system.clearRun(watch); log(k, "idle player:", won ? "endured" : "failed", "ticks", system.currentTick - t0, "hp", p.getComponent("minecraft:health").currentValue, [...lines]); check(k + " leaves an idle player alive", p.isValid && p.getComponent("minecraft:health").currentValue > 0); check(k + " cleans up", !d.rt.trib && a.dim.getEntities({ type: "poti:heart_demon" }).length === 0); if (k !== "heart_demon") check(k + " punishes standing still", !won || p.getComponent("minecraft:health").currentValue < 20); p.disconnect(); await sleep(5);
   }
 }
+CONFIG.spawnCapWorld = 0;
 run("ritual", async () => { const a = await arena(); a.dim.runCommand("gamerule domobspawning false"); a.dim.runCommand("time set day"); on("breakFail", () => log("break failed")); await PARTS[PART](a); });

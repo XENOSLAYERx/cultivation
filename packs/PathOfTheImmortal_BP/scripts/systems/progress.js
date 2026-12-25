@@ -21,7 +21,7 @@ export const bottleneckCost = (c) => 5 + c.r * 4;
 export function gainCp(p, amount, src = "") {
   const d = data(p), c = d.core; if (!(amount > 0) || (c.r >= MAX_REALM && c.s >= 9 && c.cp >= costOf(c))) return 0; amount *= CONFIG.cultivationRate; let left = amount;
   for (let guard = 0; guard < 12 && left > 0; guard++) {
-    const need = costOf(c); const k = Math.min(left, need - c.cp); c.cp += k; left -= k; if (c.cp < need) break;
+    const need = costOf(c); const k = Math.min(left, need - c.cp); c.cp += k; left -= k; if (need - c.cp < 1e-6) c.cp = need; if (c.cp < need) break;
     if (c.s >= REALMS[c.r].stages) { if (d.rt.told !== c.r) { d.rt.told = c.r; if (c.r < MAX_REALM) { say(p, `§eYour ${REALMS[c.r].name} realm is full to the brim. Open the Codex and choose §fBreakthrough§e when you are ready.`); soundTo(p, "temple_bell", 0.7); } } break; }
     if (isBottleneck(c)) { if (d.rt.told !== c.r + "." + c.s) { d.rt.told = c.r + "." + c.s; say(p, `§eA bottleneck. The next door needs understanding, not Qi. §7(${bottleneckCost(c)} insight, Codex > Breakthrough)`); soundTo(p, "stone_grind", 0.6); } break; }
     c.cp = 0; c.s++; stageUp(p);
