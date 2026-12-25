@@ -116,7 +116,7 @@ export const TECHNIQUES = [
   T("umbral_chains", "Umbral Chains", "elemental", "profound", "dark", 2, 14, 12, 6, "sect:umbral:1",
     "Chain up to four foes to your shadow and drink their vitality until they break free."),
   T("rising_mountain_wall", "Rising Mountain Wall", "elemental", "profound", "earth", 2, 13, 14, 12, "quest:azure_ruins",
-    "Raise a wall of living stone for six seconds. When it falls, it falls on them."),
+    "Stone bursts up under your foes and stands as a wall for six seconds. When it falls, it falls on them."),
   T("frozen_lotus", "Frozen Lotus Bloom", "elemental", "earth", "ice", 2, 17, 12, 20, "sect:frost:0",
     "Frost unfolds from your feet in three rings, each colder than the last."),
   T("returning_tide", "Returning Tide", "elemental", "earth", "water", 3, 16, 11, 14, "shop:wander",

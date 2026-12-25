@@ -182,8 +182,8 @@ function markGoal(p) { const d = data(p), m = d.misc.mark; if (m) { const g = lo
 export function startCodex() {
   hooks.codex = (p) => openSoon(p, () => codex(p)); hooks.foundSect = (p) => openSoon(p, () => foundPage(p)); onCommune((p) => openSoon(p, async () => { const b = activeBeast(p); if (b) await beastPage(p, b, () => beastMenu(p, null)); }));
   loop("waypoints", 40, () => { for (const p of players()) { const m = markGoal(p); const same = m && m.g.dim === p.dimension.id; const d = data(p); if (d.misc.mark && same && V.flat(m.g.loc, p.location) < 24) { d.misc.mark = null; touch(p, "misc"); tip(p, "§6You have arrived.", 2); } d.rt.goal = m && same ? m.g.loc : null; d.rt.goalName = m?.name ?? ""; setWaypoint(p, same ? { dim: m.g.dim, loc: m.g.loc } : null); } });
-  // One quiet line under the realm: what to do next, and which way.
-  onTracker((p) => { const d = data(p), q = QUEST[d.quest.track]; if (d.misc.mark && d.rt.goal) return `${pointer(p, d.rt.goal)} §6${d.rt.goalName}`; if (!q || !(q.id in d.quest.active)) return undefined; const s = progress(p, q).find((x) => !x.ok); const text = s ? `${s.text}${s.need > 1 ? ` §f${Math.min(Math.floor(s.have), s.need)}/${s.need}` : ""}` : `Return to ${NPC[endNpc(q)]?.name ?? ""}`; return `${d.rt.goal ? pointer(p, d.rt.goal) + " " : ""}${questColor(q)}${text}`; }, 1);
+  // A place marked by hand goes before the tracked quest (whose own line lives in systems/quests.js).
+  onTracker((p) => { const d = data(p); return d.misc.mark && d.rt.goal ? `${pointer(p, d.rt.goal)} §6${d.rt.goalName}` : undefined; }, 2);
   // Lost Codex: crouch and look straight up for three seconds.
   const up = new Map(); loop("lost codex", 10, () => { for (const p of players()) { if (p.isSneaking && p.getRotation().x < -80 && !count(p, "codex")) { const n = (up.get(p.id) ?? 0) + 1; up.set(p.id, n); if (n === 6) { give(p, "codex", 1); say(p, "§7Something falls out of the sky, politely."); soundTo(p, "page", 0.9); } } else up.delete(p.id); } });
 }

@@ -36,10 +36,10 @@ function weigh(p, d, R) {
   else { if (d.rt.buffs.pressure) unbuff(p, "pressure"); if (d.rt.fogged) { d.rt.fogged = false; p.fogSettings.remove("poti_pressure"); } }
 }
 export function startRegions() {
-  let k = 0; loop("regions", 10, () => { const list = players(); if (!list.length) return; k++; for (const [i, p] of list.entries()) { if ((k + i) % 4) continue; const d = data(p), R = regionAt(p.dimension, p.location); const old = d.rt.region; d.rt.region = R; densityAt(p); weigh(p, d, R);
+  let k = 0; loop("regions", 10, () => { const list = players(); if (!list.length) return; k++; for (const [i, p] of list.entries()) { if ((k + i) % 4) continue; const d = data(p), R = regionAt(p.dimension, p.location); d.rt.region = R; const old = d.rt.regionSaid; densityAt(p); weigh(p, d, R);
     const t = d.rt.battle && d.rt.battle > now() ? "battle" : d.rt.session?.track ?? placeTrack(p) ?? TRACK[R?.id]; music(p, t);
     if (R && AMBIENT[R.id]) { const [n, c] = AMBIENT[R.id][Math.floor(k / 4) % AMBIENT[R.id].length]; particle(n, p.dimension, p.location, { color: c, only: p }); }
-    if (R && R.id !== old?.id) { if (d.rt.regionAt && now() - d.rt.regionAt < 100) continue; d.rt.regionAt = now(); const first = !d.log.regions[R.id]; if (first) { d.log.regions[R.id] = 1; touch(p, "log"); if (R.id !== "mortal") { actionTitle(p, `${R.color}${R.name}`, `§7${R.text.split(". ")[0]}.`, 14, 70, 26); soundTo(p, "gong", 0.8, 0.9); gainInsight(p, 4 + R.realm * 2); } } else if (old || R.id !== "mortal") actionTitle(p, "", `${R.color}${R.name}`, 8, 30, 16); emit("region", p, R.id, first); } } });
+    if (R && R.id !== old) { if (d.rt.regionAt && now() - d.rt.regionAt < 100) continue; d.rt.regionAt = now(); d.rt.regionSaid = R.id; const first = !d.log.regions[R.id]; if (first) { d.log.regions[R.id] = 1; touch(p, "log"); if (R.id !== "mortal") { actionTitle(p, `${R.color}${R.name}`, `§7${R.text.split(". ")[0]}.`, 14, 70, 26); soundTo(p, "gong", 0.8, 0.9); gainInsight(p, 4 + R.realm * 2); } } else if (old || R.id !== "mortal") actionTitle(p, "", `${R.color}${R.name}`, 8, 30, 16); emit("region", p, R.id, first); } } });
 }
 export const recommended = (R) => `${REALMS[R.realm].color}${REALMS[R.realm].name}§r`;
 void clamp; void stats; void world; void chance;

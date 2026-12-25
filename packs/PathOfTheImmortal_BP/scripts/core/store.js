@@ -29,7 +29,7 @@ function fill(def, val) {
   return val;
 }
 /** Runtime-only state; rebuilt on join, never saved. */
-const freshRuntime = () => ({ cd: {}, statDirty: true, stats: null, statAt: 0, combatAt: -9999, shield: null, buffs: {}, phase: { last: null, n: 0 }, harmony: 0, hits: 0, elephants: 0, elephantsAt: 0, tempo: 0, tempoAt: 0, lastAttackAt: 0, foe: null, foeAt: 0, region: null, density: 1, med: null, trib: null, duel: null, session: null, undyingAt: -99999, msg: null, busy: false });
+const freshRuntime = () => ({ cd: {}, statDirty: true, stats: null, statAt: 0, combatAt: -9999, hurtAt: -9999, mercyUntil: 0, shield: null, buffs: {}, phase: { last: null, n: 0 }, harmony: 0, hits: 0, elephants: 0, elephantsAt: 0, tempo: 0, tempoAt: 0, lastAttackAt: 0, foe: null, foeAt: 0, region: null, density: 1, med: null, trib: null, duel: null, session: null, undyingAt: -99999, msg: null, busy: false });
 
 export function data(player) {
   let p = cache.get(player.id); if (p) return p;

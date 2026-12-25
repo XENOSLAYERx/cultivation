@@ -2,7 +2,7 @@
 import { world, system } from "@minecraft/server";
 import { startStore, data, touch, worldData } from "./core/store.js";
 import { emit } from "./core/bus.js";
-import { guard, isPlayer, later, report } from "./core/util.js";
+import { guard, isPlayer, later, ok, report } from "./core/util.js";
 import { registerComponents } from "./systems/blocks.js";
 import { startCombat } from "./systems/combat.js";
 import { startAnswers } from "./systems/answers.js";
@@ -31,7 +31,7 @@ import "./systems/commands.js";
 registerComponents();
 function start() {
   worldData(); startStore(); startCombat(); startAnswers(); startCultivation(); startItems(); startLoot(); startEnemies(); startBosses(); startBeasts(); startFormations(); startFlight(); startDuels(); startSocial(); startRegions(); startQuests(); startSects(); startSites(); startTrials(); startVitals(); startCraftMenus(); startTalk(); startCodex(); startHud();
-  world.afterEvents.entityHurt.subscribe(guard("hurt", (ev) => { const e = ev.hurtEntity; if (isPlayer(e) && ev.damage > 0.01) emit("hurt", e, ev.damage, ev.damageSource.damagingEntity); }));
+  world.afterEvents.entityHurt.subscribe(guard("hurt", (ev) => { const e = ev.hurtEntity; if (ok(e) && isPlayer(e) && ev.damage > 0.01) emit("hurt", e, ev.damage, ev.damageSource.damagingEntity); }));
   world.beforeEvents.playerLeave.subscribe((ev) => { const p = ev.player; try { emit("leave", p); } catch (e) { report("leave", e); } });
 }
 let started = false; const boot = () => { if (started) return; started = true; guard("start", start)(); };

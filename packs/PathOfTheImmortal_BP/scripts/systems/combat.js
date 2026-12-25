@@ -151,7 +151,7 @@ const onHurt = guard("damage", (ev) => {
     else if (src && src.typeId.startsWith("poti:")) { const f = profile(src); if (stunned(src) && cause === "entityAttack") { ev.cancel = true; return; } dmg = f.base * f.atk * difficulty() * clamp(f.power / st.power, 0.08, 5) * (1 - st.def); }
     else if (src) dmg = (dmg / Math.pow(st.power, 0.85)) * (1 - st.def * 0.5);
     else if (WORLD_CAUSES.has(cause)) { if (st.fireproof && ["fire", "fireTick", "magma", "campfire"].includes(cause)) { ev.cancel = true; return; } const r = data(t).core.r; if (cause === "fall" && (r >= 5 || buffOf(t, "light"))) { ev.cancel = true; return; } dmg /= 1 + r * 0.35; }
-    if (src) { rt.combatAt = tick; rt.lastFoe = src.id; }
+    if (src) { rt.combatAt = rt.hurtAt = tick; rt.lastFoe = src.id; }
     if (cause !== "starve" && cause !== "void" && cause !== "selfDestruct") dmg = shieldPlayer(t, dmg, src);
     if (dmg <= 0) { ev.cancel = true; last.set(t.id, tick); return; }
     const cur = hpOf(t).cur; if (dmg >= cur && cause !== "void" && cause !== "selfDestruct") for (const s of savers) if (s.fn(t, src, cause)) { ev.cancel = true; last.set(t.id, tick); return; }
