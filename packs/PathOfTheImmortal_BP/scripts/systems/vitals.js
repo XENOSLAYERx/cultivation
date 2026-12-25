@@ -16,7 +16,7 @@ function beat(p, n) {
   if (!alive(p)) return; const d = data(p), c = d.core, st = stats(p), rt = d.rt, fight = now() - rt.combatAt < 100; if (!rt.trib) gainQi(p, st.qiMax * (fight ? 0.016 : 0.028) * Math.max(0.2, 1 + st.qiRegen)); if (st.regen > 0) heal(p, st.regen * 0.5);
   if (n % 10 === 0) { if (c.inj > 0) { c.inj = Math.max(0, c.inj - 0.5 * (1 + st.injuryHeal)); d.dirty.add("core"); rt.statDirty = true; } if (c.dev > 0 && !rt.med && !fight) { c.dev = Math.max(0, c.dev - 0.35); d.dirty.add("core"); } }
   // Vitality is a vanilla effect, renewed quietly; it is lifted and laid down again only when its strength changes.
-  const want = st.hpBonus / 4 - 1, e = p.getEffect("health_boost"); if (want >= 0) { if (e && e.amplifier !== want) p.removeEffect("health_boost"); if (!e || e.amplifier !== want || e.duration < 1200) p.addEffect("health_boost", 24000, { amplifier: want, showParticles: false }); } else if (e && e.duration > 1200 && !e.showParticles) p.removeEffect("health_boost");
+  const want = st.hpBonus / 4 - 1, e = p.getEffect("health_boost"), amp = e?.amplifier ?? -1, left = e?.duration ?? 0; if (amp >= 0 && amp !== want && (want >= 0 || left > 1200)) p.removeEffect("health_boost"); if (want >= 0 && (amp !== want || left < 1200)) p.addEffect("health_boost", 24000, { amplifier: want, showParticles: false });
   if (st.speed >= 1) effect(p, "speed", 50, Math.min(2, st.speed) - 1); if (st.sense && n % 12 === 0) shimmer(p);
 }
 /** The Wandering Star Compass: hidden places shimmer from afar. */
