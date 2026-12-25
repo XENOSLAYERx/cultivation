@@ -6,7 +6,7 @@ import { V, now, ok, alive, hpOf, wait, pick, later, effect, rand, clamp, player
 import { particle, sound, soundTo, actionTitle, model, burst, ring } from "../core/fx.js";
 import { SKINS } from "../data/skins.js";
 import { realmLabel } from "../data/realms.js";
-import { setLevel, onDying, stunFor, profile, foeHit } from "./combat.js";
+import { setLevel, onDying, stunFor, profile, foeHit, mercy } from "./combat.js";
 import { grounded } from "./attacks.js";
 import { begin, fightOf, SCRIPTS } from "./bosses.js";
 import { say, tip } from "./progress.js";
@@ -34,10 +34,10 @@ export const inDuel = (p) => !!data(p).rt.duel;
 function free(p) { const rt = data(p).rt; if (rt.duel || rt.trib || rt.session || rt.busy || rt.med) return `${p.name} is occupied.`; return ""; }
 async function countdown(ps, title) { for (const n of ["3", "2", "1"]) { for (const p of ps) if (ok(p)) { actionTitle(p, "§f" + n, title, 0, 16, 4); soundTo(p, "pulse", 0.8, 1); } await wait(18); } for (const p of ps) if (ok(p)) { actionTitle(p, "§cFight", "", 0, 14, 8); soundTo(p, "gong", 1, 1.1); } }
 function drawRing(dim, c) { for (let a = 0; a < 360; a += 30) particle("zone_ring", dim, V.ring(c, RING, a, 0.1), { radius: 0.8, time: 1.2, color: "light" }); }
-function restore(p, D) { if (!ok(p)) return; const rt = data(p).rt; rt.duel = null; rt.shield = null; if (alive(p)) { const h = hpOf(p); h.set(Math.max(D.hp0, h.max * 0.6)); for (const e of ["poison", "wither", "slowness", "weakness", "blindness", "levitation", "nausea"]) try { p.removeEffect(e); } catch { /* none */ } p.extinguishFire(); } }
+function restore(p, D) { if (!ok(p)) return; const rt = data(p).rt; rt.duel = null; rt.shield = null; mercy(p); if (alive(p)) { const h = hpOf(p); h.set(Math.max(D.hp0, h.max * 0.6)); for (const e of ["poison", "wither", "slowness", "weakness", "blindness", "levitation", "nausea"]) try { p.removeEffect(e); } catch { /* none */ } p.extinguishFire(); } }
 /** Player against a person. opts: name, skin, style, el, r, s, hp, atk, lines{win,lose}. Resolves "win" | "lose" | "none". */
 export async function sparWith(p, o) {
-  const why = free(p); if (why) { tip(p, "§7" + why); return "none"; } if (hpOf(p).cur < hpOf(p).max * 0.5) { say(p, "§7You are in no state to spar. Heal first."); return "none"; } const rt = data(p).rt, dim = p.dimension; const c = grounded(dim, o.at ?? V.add(p.location, V.mul(V.face(p), 4))); const D = (rt.duel = { live: false, foes: [], hp0: hpOf(p).cur, c, res: null, npc: true }); const e = dim.spawnEntity("poti:duelist", c); e.setProperty("poti:skin", Math.max(0, SKINS.indexOf(o.skin))); const d = data(p); const r = o.r ?? d.core.r, s = o.s ?? clamp(d.core.s + 1, 1, 9); setLevel(e, r, s, { hp: (o.hp ?? 1) * 2.1, atk: (o.atk ?? 1), elite: "duel" }); e.nameTag = `§e${o.name}§r\n${realmLabel(r, s)}`; effect(e, "slowness", 70, 8); effect(e, "weakness", 70, 9);
+  const why = free(p); if (why) { tip(p, "§7" + why); return "none"; } if (hpOf(p).cur < hpOf(p).max * 0.5) { say(p, "§7You are in no state to spar. Heal first."); return "none"; } const rt = data(p).rt, dim = p.dimension; const c = grounded(dim, o.at ?? V.add(p.location, V.mul(V.face(p), 4))); const D = (rt.duel = { live: false, foes: [], hp0: hpOf(p).cur, c, res: null, npc: true }); const e = dim.spawnEntity("poti:duelist", c); e.setProperty("poti:skin", Math.max(0, SKINS.indexOf(o.skin))); const d = data(p); const r = o.r ?? d.core.r, s = o.s ?? clamp(d.core.s + 1, 1, 9); setLevel(e, r, s, { hp: (o.hp ?? 1) * 1.8, atk: (o.atk ?? 1) * 0.6, elite: "duel" }); e.nameTag = `§e${o.name}§r\n${realmLabel(r, s)}`; effect(e, "slowness", 70, 8); effect(e, "weakness", 70, 9);
   const track = data(p).rt.battle; void track; await countdown([p], `§e${o.name}`); if (!ok(p) || !ok(e)) { if (ok(e)) e.remove(); if (ok(p)) restore(p, D); return "none"; } D.live = true; data(p).rt.battle = now() + 4000; const F = begin(e, c, { script: "duel_" + (o.style ?? "sword"), el: o.el ?? "sword", private: p.id, wait: 10, r: RING }); let res = "none"; const t0 = now();
   while (ok(p)) { await wait(4); if (!ok(p)) break; if (D.res) { res = D.res; break; } if (!alive(e)) { res = "win"; break; } const h = hpOf(e); if (h.cur <= h.max * 0.08) { res = "win"; break; } const out = V.flat(p.location, c); if (out > RING + 10 || p.dimension.id !== dim.id) { res = "lose"; say(p, "§7You left the ring."); break; } if (out > RING - 1.5) { drawRing(dim, c); if (out > RING) { const k = V.norm(V.sub(c, p.location)); try { p.applyKnockback({ x: k.x * 0.7, z: k.z * 0.7 }, 0.1); } catch { /* mounted */ } } } if (now() - t0 > 3600) { res = "lose"; say(p, "§7Three minutes. The judge calls it for patience, not for you."); break; } }
   if (F) F.done?.(); if (ok(e)) { particle("wisp", dim, V.up(e.location, 0.8), { color: "light", radius: 0.8 }); if (res === "win") { try { e.playAnimation("animation.poti.human.kneel"); } catch { /* gone */ } } later(res === "win" ? 30 : 10, () => ok(e) && e.remove()); } if (ok(p)) { data(p).rt.battle = 0; restore(p, D); verdict(p, res, o.name); if (res === "win" && o.lines?.lose) say(p, `§e${o.name}§r: ${o.lines.lose}`); if (res === "lose" && o.lines?.win) say(p, `§e${o.name}§r: ${o.lines.win}`); if (res !== "none") emit("spar", p, o.id ?? "", res === "win"); } return res;
@@ -56,7 +56,7 @@ export async function pvpDuel(a, b, o = {}) {
 }
 export function startDuels() {
   // Nobody dies in a ring: the final blow ends the argument instead.
-  onDying(5, (p) => { const D = data(p).rt.duel; if (!D || !D.live) return false; D.res = "lose"; D.live = false; later(1, () => { if (ok(p)) hpOf(p).set(Math.max(2, hpOf(p).max * 0.1)); }); return true; });
+  onDying(5, (p) => { const D = data(p).rt.duel; if (!D || !D.live) return false; D.res = "lose"; D.live = false; mercy(p); later(1, () => { if (ok(p)) hpOf(p).set(Math.max(2, hpOf(p).max * 0.1)); }); return true; });
   on("leave", (p) => { asks.delete(p.id); }); loop("duel asks", 100, () => { for (const [k, a] of asks) if (a.until < now()) asks.delete(k); });
 }
 void players; void fightOf; void stunFor; void profile; void foeHit; void pick; void sound; void guard; void stats;

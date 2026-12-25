@@ -4,7 +4,7 @@ import { stats } from "../core/stats.js";
 import { emit } from "../core/bus.js";
 import { wait, V, rand, alive, ok, now, later, hpOf, groundAt, clamp, effect, soon, report, pick } from "../core/util.js";
 import { particle, model, sound, soundTo, shake, boltAt, telegraph, ring, burst, beam, actionTitle } from "../core/fx.js";
-import { soulBurn, onDying, setLevel, heal } from "./combat.js";
+import { soulBurn, onDying, setLevel, heal, mercy } from "./combat.js";
 import { say, tip, gainQi, gainBody, addDeviation } from "./progress.js";
 import { onSwingAnswer } from "./answers.js";
 import { G } from "../data/glyphs.js";
@@ -69,5 +69,5 @@ export async function runTribulation(p, type, sev) {
   const edge = (async () => { while (!T.over) { await wait(20); if (T.over) return; if (!ok(p) || !alive(p) || p.dimension.id !== T.dim.id) return T.fail(); const h = hpOf(p); if (T.cap !== undefined && h.cur > T.cap) h.set(T.cap); else T.cap = h.cur; const dist = V.flat(p.location, T.c); particle("zone_ring", T.dim, T.c, { radius: T.r, time: 1, color: type === "fire" ? "fire" : "lightning", q: 0.6 }); if (dist > T.r + 3) { T.away = (T.away ?? 0) + 1; tip(p, `§cReturn to the circle! ${6 - T.away}`, 1.2); if (T.away >= 6) { say(p, "§7You fled from the judgement."); return T.fail(); } } else T.away = 0; } })();
   try { await wait(56); await ACTS[type](T); } catch (e) { report("tribulation " + type, e); if (ok(p)) T.fail(); } const won = !T.failed && ok(p) && alive(p); T.over = true; void edge; if (T.foe && ok(T.foe)) T.foe.remove(); rt.trib = null; rt.battle = 0; if (ok(p)) { p.fogSettings.remove("poti_trib"); p.extinguishFire(); if (won) { heal(p, 100); emit("tribulation", p, type, T.hits); } touch(p, "core"); } return won;
 }
-onDying(10, (p) => { const T = data(p).rt.trib; if (!T || T.over) return false; T.fail(); soon(() => { hpOf(p).set(2); effect(p, "resistance", 60, 4); p.extinguishFire(); }); return true; });
+onDying(10, (p) => { const T = data(p).rt.trib; if (!T || T.over) return false; mercy(p, 80); T.fail(); soon(() => { hpOf(p).set(2); effect(p, "resistance", 60, 4); p.extinguishFire(); }); return true; });
 void beam; void soundTo;

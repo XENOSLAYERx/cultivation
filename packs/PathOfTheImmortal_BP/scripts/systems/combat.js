@@ -122,6 +122,8 @@ export function foeHit(src, target, base, o = {}) {
 }
 /** Scripted harm measured in fractions of maximum vitality: tribulations, trials, falling into the void. */
 export function soulBurn(p, frac, cause = "magic") { if (!alive(p)) return 0; const h = hpOf(p); return inflict(p, Math.max(0.5, h.max * frac), undefined, cause); }
+/** For a moment nothing can hurt a player: after a lost duel, a failed trial or tribulation, while blows still hang in the air. */
+export const mercy = (p, ticks = 60) => { data(p).rt.mercyUntil = now() + ticks; };
 export function heal(p, v, quiet = false) {
   if (!alive(p) || v <= 0) return 0; const pl = isPlayer(p); if (pl) { const st = stats(p); if (st.perk === "radiant") v *= 1.2; if (st.perk === "kindled" && !quiet) data(p).rt.kindled = now() + 160; if (buffOf(p, "cursed")) v *= 0.5; }
   const h = hpOf(p), b = h.cur; h.set(b + v); const T = pl ? data(p).rt.trib : null; if (T) T.cap = Math.max(T.cap ?? 0, Math.min(h.max, b + v)); if (!quiet && h.cur > b) { particle("heal", p.dimension, p.location, { color: "wood", radius: 0.8 }); } return v;
@@ -144,7 +146,7 @@ const WORLD_CAUSES = new Set(["fall", "drowning", "suffocation", "lava", "fire",
 const onHurt = guard("damage", (ev) => {
   const t = ev.hurtEntity, src = ev.damageSource.damagingEntity, cause = ev.damageSource.cause; let dmg = ev.damage; const forced = FORCED && FORCED.id === t.id; const tick = now();
   if (isPlayer(t)) {
-    const st = stats(t), rt = data(t).rt; if (forced) dmg = FORCED.dmg;
+    const st = stats(t), rt = data(t).rt; if (rt.mercyUntil > tick && !["void", "selfDestruct", "starve"].includes(cause)) { ev.cancel = true; return; } if (forced) dmg = FORCED.dmg;
     else if (src && isPlayer(src)) { if (src.id !== t.id && !canFight(src, t)) { ev.cancel = true; return; } if (src.id !== t.id) dmg = weaponHit(src, t, ev) * 0.55 * (1 - st.def); }
     else if (src && src.typeId.startsWith("poti:")) { const f = profile(src); if (stunned(src) && cause === "entityAttack") { ev.cancel = true; return; } dmg = f.base * f.atk * difficulty() * clamp(f.power / st.power, 0.08, 5) * (1 - st.def); }
     else if (src) dmg = (dmg / Math.pow(st.power, 0.85)) * (1 - st.def * 0.5);
