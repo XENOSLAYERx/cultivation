@@ -1,0 +1,14 @@
+{
+  "name": "path-of-the-immortal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Development tooling for the Path of the Immortal Bedrock add-on. Players do not need any of this.",
+  "scripts": {
+    "check": "tsc -p jsconfig.json",
+    "validate": "node tools/validate.mjs",
+    "build": "python3 tools/build.py",
+    "package": "python3 tools/package.py"
+  },
+  "devDependencies": { "@minecraft/server": "2.10.0", "@minecraft/server-ui": "2.0.0", "typescript": "^5.9.0" }
+}

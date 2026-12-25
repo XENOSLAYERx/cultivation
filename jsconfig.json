@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "ES2022", "module": "ES2022", "moduleResolution": "bundler", "checkJs": true, "allowJs": true, "noEmit": true, "strict": false, "strictNullChecks": false, "noImplicitAny": false, "skipLibCheck": true, "types": [], "lib": ["ES2022"] },
+  "include": ["packs/PathOfTheImmortal_BP/scripts/**/*.js", "tools/globals.d.ts"]
+}

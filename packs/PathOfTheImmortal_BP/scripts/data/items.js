@@ -56,7 +56,7 @@ const M = [
   ["memory_shard", "Memory Shard", 4, ["shard", "ice"], "Hold it to your ear. Somebody is still laughing."],
   ["sect_founding_token", "Sect Founding Token", 5, ["token", "gold"], "Permission from the heavens to gather disciples beneath your name."],
 ];
-for (const [id, name, r, icon, lore] of M) add(id, name, "material", r, icon, lore);
+for (const [id, name, r, icon, lore] of /** @type {any[]} */ (M)) add(id, name, "material", r, icon, lore);
 
 // ---- Rare treasures of destiny
 add("bloodline_fragment", "Bloodline Fragment", "destiny", 5, ["droplet", "crimson"], "Three drops wake an ancestor. More drops let the ancestor speak louder.", { stack: 16 });
@@ -83,7 +83,7 @@ export const HERBS = [
   ["void_orchid", "Void Orchid", 4, "abyss", ["flower", "violet"], "space", "Blossoms on the side you are not looking at."],
   ["golden_lotus", "Golden Heaven Lotus", 4, "heaven", ["flower", "gold"], "light", "Its roots drink from clouds."],
   ["immortal_peony", "Immortal Peony", 5, "immortal", ["flower", "crimson"], "yang", "It has watched eleven dynasties and approved of none."],
-].map(([id, name, tier, region, icon, el, lore]) => ({ id, name, tier, region, icon, el, lore }));
+].map((/** @type {any[]} */ [id, name, tier, region, icon, el, lore]) => ({ id, name, tier, region, icon, el, lore }));
 for (const h of HERBS) add(h.id, h.name, "herb", Math.min(6, h.tier + (h.tier > 3 ? 1 : 0)), h.icon, h.lore, { herb: true });
 
 // ---- Pills: four qualities each. effect ids are handled in systems/items.js.
