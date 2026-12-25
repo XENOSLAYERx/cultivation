@@ -11,7 +11,7 @@ export function check(name, cond, extra = "") { if (cond) { results.pass++; log(
 export const sleep = (t) => system.waitTicks(t);
 /** Flat obsidian arena high in the air so terrain never changes a result. */
 export async function arena(x = 200, z = 200, r = 22, y = 200) {
-  const dim = world.getDimension("overworld"); await world.tickingAreaManager.createTickingArea("t" + x + "_" + z, { dimension: dim, from: { x: x - r - 16, y: 0, z: z - r - 16 }, to: { x: x + r + 16, y: 0, z: z + r + 16 } }).catch(() => {});
+  const dim = world.getDimension("overworld"); const tid = "t" + x + "_" + z; if (!world.tickingAreaManager.hasTickingArea(tid)) await world.tickingAreaManager.createTickingArea(tid, { dimension: dim, from: { x: x - r - 16, y: 0, z: z - r - 16 }, to: { x: x + r + 16, y: 0, z: z + r + 16 } });
   dim.runCommand(`fill ${x - r} ${y - 1} ${z - r} ${x + r} ${y - 1} ${z + r} minecraft:polished_andesite`); dim.runCommand(`fill ${x - r} ${y} ${z - r} ${x + r} ${y + 5} ${z + r} air`); return { dim, c: { x: x + 0.5, y, z: z + 0.5 } };
 }
 export async function bot(name, a, off = { x: 0, z: 0 }) { const p = spawnSimulatedPlayer({ dimension: a.dim, x: a.c.x + off.x, y: a.c.y, z: a.c.z + off.z }, name, GameMode.Survival); await sleep(10); p.teleport({ x: a.c.x + off.x, y: a.c.y, z: a.c.z + off.z }, { rotation: { x: 0, y: 0 } }); await sleep(5); return p; }

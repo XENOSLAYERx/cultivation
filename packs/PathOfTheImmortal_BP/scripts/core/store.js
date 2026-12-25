@@ -15,7 +15,7 @@ const SECTIONS = {
   gear: () => ({ art: [null, null] }),
   quest: () => ({ active: {}, done: [], flags: {}, track: null, inherit: {}, riddles: 0 }),
   sect: () => ({ id: null, rank: 0, contrib: 0, total: 0, missions: [], day: -1, stipend: -1, lesson: -1, wins: 0, left: -99, own: null }),
-  beasts: () => ({ list: [], out: null }),
+  beasts: () => ({ list: [], out: null, order: "follow", n: 0 }),
   log: () => ({ kills: {}, bosses: {}, regions: {}, sites: {}, bounty: null, bounties: 0, boxes: 0, day: -1, duels: 0, trophies: 0, deaths: 0, met: {}, trials: {}, endless: 0, coffers: {} }),
   set: () => ({ quality: 2, hud: 1, shake: true, music: true, pulseHelp: false, kit: false, scale: 1 }),
   misc: () => ({ ret: null, seat: null, mail: [] }),
@@ -57,7 +57,7 @@ export const loaded = (id) => cache.get(id);
 
 // ---------------------------------------------------------------- shared world state
 let W = null;
-const WORLD_DEFAULT = () => ({ v: 1, seed: 0, sites: {}, cells: {}, sects: {}, tourney: { day: -1, open: false }, gates: {}, bossAt: {}, endings: {} });
+const WORLD_DEFAULT = () => ({ v: 1, seed: 0, sites: {}, cells: {}, sects: {}, tourney: { day: -1, open: false }, gates: {}, bossAt: {}, endings: {}, arrays: [], stash: {} });
 export function worldData() {
   if (W) return W; let raw; try { raw = world.getDynamicProperty("poti:world"); } catch { return WORLD_DEFAULT(); }
   try { W = fill(WORLD_DEFAULT(), typeof raw === "string" ? JSON.parse(raw) : undefined); } catch (e) { report("world save unreadable", e); W = WORLD_DEFAULT(); }

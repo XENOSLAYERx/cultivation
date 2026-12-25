@@ -104,6 +104,11 @@ function land(p, target, dmg, o) {
   if (!o.dot) { if (st.lifesteal > 0) heal(p, Math.min(4, real * st.lifesteal * (o.melee ? 1 : 0.6)), true); if (st.perk === "nineyin" && !o.melee) effect(target, "weakness", 60, 0); if (o.cat === "sword") gainIntent(p, 1.1); if (["fist", "palm", "body"].includes(o.cat)) gainBody(p, 0.5); }
   emit("dealt", p, target, real, o); return real;
 }
+/** A companion's skill: the beast's cultivation, the owner's bonuses, and credit to the owner. */
+export function allyHit(p, e, target, base, o = {}) {
+  if (!alive(target) || !ok(e) || !isFoe(p, target, true)) return 0; const f = profile(e), t = isPlayer(target) ? { power: stats(target).power, def: 0, hp: 1.8, el: null } : profile(target), st = stats(p); let mul = f.atk * (1 + st.beastDmg) * (1 + st.allDmg * 0.5); if (t.el && OVERCOMES[o.el]?.includes(t.el)) mul *= 1.2; const vx = vuln.get(target.id); if (vx && vx.until > now()) mul *= vx.mul;
+  const dmg = (base * mul * clamp(f.power / t.power, 0.1, 8) * (1 - t.def) * rand(0.94, 1.06)) / t.hp; credit.set(target.id, { p: p.id, cat: "beast", el: o.el, at: now() }); const real = inflict(target, dmg, e); emit("dealt", p, target, real, { cat: "beast", el: o.el, dot: true }); return real;
+}
 /** Harm from a creature. Works on players, companions and summoned allies alike. */
 export function foeHit(src, target, base, o = {}) {
   if (!alive(target)) return 0; const f = ok(src) ? profile(src) : { power: o.power ?? 1, atk: 1 }; const mul = f.atk * difficulty() * (o.mul ?? 1);
@@ -114,7 +119,7 @@ export function foeHit(src, target, base, o = {}) {
 export function soulBurn(p, frac, cause = "magic") { if (!alive(p)) return 0; const h = hpOf(p); return inflict(p, Math.max(0.5, h.max * frac), undefined, cause); }
 export function heal(p, v, quiet = false) {
   if (!alive(p) || v <= 0) return 0; const pl = isPlayer(p); if (pl) { const st = stats(p); if (st.perk === "radiant") v *= 1.2; if (st.perk === "kindled" && !quiet) data(p).rt.kindled = now() + 160; if (buffOf(p, "cursed")) v *= 0.5; }
-  const h = hpOf(p), b = h.cur; h.set(b + v); if (!quiet && h.cur > b) { particle("heal", p.dimension, p.location, { color: "wood", radius: 0.8 }); } return v;
+  const h = hpOf(p), b = h.cur; h.set(b + v); const T = pl ? data(p).rt.trib : null; if (T) T.cap = Math.max(T.cap ?? 0, Math.min(h.max, b + v)); if (!quiet && h.cur > b) { particle("heal", p.dimension, p.location, { color: "wood", radius: 0.8 }); } return v;
 }
 export function setShield(p, amount, sec, o = {}) { const st = stats(p); if (st.perk === "orevein") amount *= 1.25; data(p).rt.shield = { hp: amount, max: amount, until: now() + sec * 20, ...o }; sound("shield_on", p.dimension, p.location, 0.8); }
 
