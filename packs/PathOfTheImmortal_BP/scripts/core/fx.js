@@ -3,7 +3,7 @@ import { MolangVariableMap, CameraShakeType, system, world } from "@minecraft/se
 import { CONFIG } from "./config.js";
 import { data } from "./store.js";
 import { V, later, soon, ok, guard } from "./util.js";
-import { FX_KINDS } from "../data/skins.js";
+import { FX_KINDS, SOUND_VARY } from "../data/skins.js";
 import { ELEMENTS } from "../data/destiny.js";
 
 const QUALITY = [0.3, 0.6, 1];
@@ -58,8 +58,9 @@ export function model(kind, dim, loc, o = {}) {
 export function dropModel(e) { if (e?.potiDrop) e.potiDrop(); }
 
 // ---------------------------------------------------------------- sound, camera, animation
-export function sound(name, dim, loc, volume = 1, pitch = 1) { try { dim.playSound(name.includes(".") ? name : "poti." + name, loc, { volume, pitch }); } catch { /* unloaded */ } }
-export function soundTo(p, name, volume = 1, pitch = 1) { try { p.playSound(name.includes(".") ? name : "poti." + name, { volume, pitch }); } catch { /* gone */ } }
+const vary = (name, pitch) => pitch * (1 + (Math.random() * 2 - 1) * (SOUND_VARY[name] ?? 0)); // the same blow never sounds twice the same
+export function sound(name, dim, loc, volume = 1, pitch = 1) { try { dim.playSound(name.includes(".") ? name : "poti." + name, loc, { volume, pitch: vary(name, pitch) }); } catch { /* unloaded */ } }
+export function soundTo(p, name, volume = 1, pitch = 1) { try { p.playSound(name.includes(".") ? name : "poti." + name, { volume, pitch: vary(name, pitch) }); } catch { /* gone */ } }
 export function shake(dim, loc, intensity = 0.3, sec = 0.3, r = 16) { for (const v of viewers(dim, loc, r)) if (data(v.p).set.shake) try { v.p.camera.addShake({ intensity: Math.min(1, intensity * (1 - V.dist(v.l, loc) / (r * 1.6))), duration: sec, type: CameraShakeType.Rotational }); } catch { /* mounted camera */ } }
 export function animate(e, name, o = {}) { try { e.playAnimation(name.startsWith("animation.") ? name : "animation.poti.human." + name, { blendOutTime: 0.15, controller: "poti.act", ...o }); } catch { /* gone */ } }
 export function stopAnim(e) { try { e.playAnimation("animation.poti.human.salute", { controller: "poti.act", stopExpression: "1", blendOutTime: 0.1 }); } catch { /* gone */ } }

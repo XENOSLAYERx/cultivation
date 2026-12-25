@@ -5,7 +5,7 @@
 # Each test gets its own throw-away server folder (under build/srv) and a fresh world with the Beta APIs experiment on, which only
 # the tests need (simulated players). The shipped packs are never modified. JOBS=n runs n servers at once (default 3).
 ROOT=$(cd "$(dirname "$0")/.." && pwd); BDS=${BDS:?set BDS to the folder of an unpacked Bedrock Dedicated Server}; WORK=$ROOT/build/srv; mkdir -p "$WORK"
-ALL="world:0 world:1 world:2 world:3 world:4 world:5 story:0 story:1 story:2 story:3 story:4 story:5 story:6 trials:0 trials:1 trials:2 trials:3 trials:4 trials:5 life:0 life:1 life:2 ritual:0 ritual:1 ritual:2 ritual:3 ritual:4 techniques:0 techniques:1 techniques:2 techniques:3 bosses:0 bosses:1 enemies:0 craftbeast:0 craftbeast:1 craftbeast:2 craftbeast:3 balance:0 balance:1 balance:2 balance:3 balance:4 balance:5 perf:0"
+ALL="world:0 world:1 world:2 world:3 world:4 world:5 story:0 story:1 story:2 story:3 story:4 story:5 story:6 trials:0 trials:1 trials:2 trials:3 trials:4 trials:5 life:0 life:1 life:2 ritual:0 ritual:1 ritual:2 ritual:3 ritual:4 techniques:0 techniques:1 techniques:2 techniques:3 bosses:0 bosses:1 enemies:0 threat:0 craftbeast:0 craftbeast:1 craftbeast:2 craftbeast:3 balance:0 balance:1 balance:2 balance:3 balance:4 balance:5 perf:0"
 
 serve() { # folder, log, seconds, stop pattern
   local d=$1 log=$2 max=$3 pat=$4 p; rm -f "$d/in"; mkfifo "$d/in"; : > "$log"; (cd "$d" && LD_LIBRARY_PATH=. exec timeout "$max" ./bedrock_server < in > "$log" 2>&1) & p=$!; exec 9> "$d/in"

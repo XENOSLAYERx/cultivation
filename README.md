@@ -4,6 +4,18 @@ A xianxia cultivation RPG for **Minecraft Bedrock**, made for phones first. You 
 
 **Play it:** open [`dist/PathOfTheImmortal.mcaddon`](dist/PathOfTheImmortal.mcaddon) on a device with Minecraft Bedrock 1.26.50 or newer. Full steps are in [docs/INSTALL.md](docs/INSTALL.md). No experiments and no other add-ons are needed.
 
+![Creatures of the nine regions](docs/images/creatures.png)
+
+<details><summary>More pictures: enemies, people, places</summary>
+
+![Enemies and bosses](docs/images/foes.png)
+![People](docs/images/people.png)
+![Places](docs/images/places.png)
+
+</details>
+
+*Pictures of the real models and buildings, drawn by the project's own previewer. They are not game screenshots.*
+
 | Read this | For |
 |---|---|
 | [INSTALL](docs/INSTALL.md) | Installing on phones, PC and servers; updating; removing |

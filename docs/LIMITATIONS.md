@@ -4,7 +4,7 @@
 
 This is the honest list. Development happened on a machine that cannot run the Minecraft app.
 
-- **Nobody has looked at the add-on on a real screen yet.** The rules, the world, the menus' contents and the saves were tested inside real Minecraft servers. Models and textures were checked in an offline previewer, and every file reference is verified. But how lighting, animation, particles, music volume and button sizes *feel* on a phone can only be judged on a phone.
+- **Nobody has looked at the add-on on a real screen yet.** The rules, the world, the menus' contents and the saves were tested inside real Minecraft servers. Models and textures were checked in an offline previewer and in part with Mojang's model renderer, and every file reference is verified. But how lighting, animation, particles, music volume and button sizes *feel* on a phone can only be judged on a phone.
 - **Frame rate on phones was not measured.** The script load is known (about 0.2 ms per tick for four players). The drawing load is kept low by limits and by the Effects setting, not by measurement.
 - **Realms and consoles** were not tried.
 - **Long games.** Every realm, quest, boss and place was tested on its own. Nobody has played from the river to the last ending in one go.

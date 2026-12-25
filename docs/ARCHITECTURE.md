@@ -52,6 +52,7 @@ Power grows by 1.55 per realm. That is why someone one realm above you is danger
 | `python3 tools/build.py` | Both manifests, items, blocks, entities, loot, recipes, biomes, dimensions, features, all textures, models, animations, particles, sounds and language files. Add `--no-audio` to skip sound |
 | `python3 tools/build_structures.py` | The 44 structures and `data/structures.js` |
 | `node tools/build_docs.mjs` | `docs/CONTENT.md` and `docs/ASSETS.md` |
+| `python3 tools/build_previews.py` | The pictures in `docs/images` |
 | `node tools/validate.mjs` | Nothing. It checks every cross-reference in both packs |
 | `python3 tools/package.py` | `dist/PathOfTheImmortal.mcaddon` |
 

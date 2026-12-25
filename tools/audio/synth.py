@@ -179,9 +179,12 @@ def _one(a):
 def definitions():
     d = {}
     for k, (_, vol, pitch, rng, cat) in S.items():
-        e = {'category': cat, 'sounds': [{'name': f'sounds/poti/{k}', 'volume': vol, 'pitch': list(pitch) if pitch[0] != pitch[1] else 1.0, 'load_on_low_memory': True}]}
+        e = {'category': cat, 'sounds': [{'name': f'sounds/poti/{k}', 'volume': vol, 'pitch': round(sum(pitch) / 2, 3), 'load_on_low_memory': True}]}
         if rng: e['max_distance'] = float(rng); e['min_distance'] = 8.0
         d['poti.' + k] = e
     for m in MUSIC: d['poti.music.' + m] = {'category': 'music', 'sounds': [{'name': f'sounds/music/poti/{m}', 'stream': True, 'volume': .32, 'load_on_low_memory': False}]}
     return d
+def variation():
+    """How far each sound may drift from its pitch. The file format takes one number, so core/fx.js adds the drift."""
+    return {k: round((p[1] - p[0]) / (p[1] + p[0]), 3) for k, (_, _, p, _, _) in S.items() if p[0] != p[1]}
 if __name__ == '__main__': main(sys.argv[1])
