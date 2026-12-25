@@ -15,7 +15,9 @@ export function weighted(list, w = (x) => x.weight ?? x.w ?? 1) {
   return list[list.length - 1];
 }
 export function shuffle(list) { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = randInt(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; }
-/** Deterministic 0..1 hash used for world generation. */
+/** Whole number 0..max-1 from the same inputs, always the same. */
+export const hashInt = (max, ...n) => Math.floor(hash(...n) * max);
+/** Stable pseudo-random fraction 0..1 for a set of inputs. */
 export function hash(...n) {
   let h = 2166136261;
   for (const v of n) { const s = String(v); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } h ^= 0x9e37; h = Math.imul(h, 16777619); }

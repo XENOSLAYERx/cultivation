@@ -19,7 +19,7 @@ export function takeAll(p, need) { if (!hasAll(p, need)) return false; for (cons
 export function giveStack(p, stack) { const rest = bag(p).addItem(stack); if (rest) p.dimension.spawnItem(rest, p.location); }
 export function give(p, id, n = 1) {
   const f = full(id); let stack; try { stack = new ItemStack(f, 1); } catch (e) { report("unknown item " + f, e); return; }
-  const max = stack.maxAmount; while (n > 0) { const k = Math.min(max, n); giveStack(p, max > 1 ? new ItemStack(f, k) : new ItemStack(f, 1)); n -= max > 1 ? k : 1; }
+  const max = stack.maxAmount; if (["tool", "slip"].includes(ITEM[bare(id)]?.kind)) { stack.keepOnDeath = true; for (; n > 0; n--) giveStack(p, stack.clone()); return; } while (n > 0) { const k = Math.min(max, n); giveStack(p, max > 1 ? new ItemStack(f, k) : new ItemStack(f, 1)); n -= max > 1 ? k : 1; }
 }
 export const giveAll = (p, items) => { for (const [id, n] of Object.entries(items ?? {})) give(p, id, n); };
 export const listText = (items) => Object.entries(items ?? {}).map(([id, n]) => `${n}x ${itemName(id)}`).join(", ");

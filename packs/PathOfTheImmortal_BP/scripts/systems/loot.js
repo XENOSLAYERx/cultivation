@@ -3,14 +3,14 @@ import { world, ItemStack } from "@minecraft/server";
 import { data, touch } from "../core/store.js";
 import { stats } from "../core/stats.js";
 import { emit } from "../core/bus.js";
-import { chance, randInt, clamp, guard, players, V, pick, later, ok, isPlayer } from "../core/util.js";
+import { chance, randInt, weighted, clamp, guard, players, V, pick, later, ok, isPlayer } from "../core/util.js";
 import { particle, sound, pop } from "../core/fx.js";
 import { CREATURE, VARIANTS, MANUAL_POOLS } from "../data/creatures.js";
-import { full, giveStack, bare } from "../core/inv.js";
-import { itemName } from "../data/items.js";
+import { full, giveStack, bare, give, giveStones } from "../core/inv.js";
+import { itemName, ITEMS, ITEM, RARITY } from "../data/items.js";
 import { powerOf } from "../data/realms.js";
 import { profile, creditFor, foesNear } from "./combat.js";
-import { gainCp, gainInsight, gainQi, addKarma, tip } from "./progress.js";
+import { gainCp, gainInsight, gainQi, addKarma, tip, say } from "./progress.js";
 import { makeManual, artOf } from "./items.js";
 
 const nearby = []; /** Party members who share a kill: fn(player) => players */ export const onShare = (fn) => nearby.push(fn);
@@ -35,3 +35,15 @@ export function startLoot() {
   }));
 }
 void powerOf;
+
+// ---------------------------------------------------------------- jade coffers
+/** What a coffer of a given tier (0-11, roughly the realm it belongs to) holds. Rarity rises by half a step per tier. */
+export function cofferLoot(p, tier) {
+  const top = clamp(1 + tier * 0.5, 1, 6), out = []; const near = (kind, ban = []) => ITEMS.filter((i) => i.kind === kind && i.rarity <= top + 0.01 && i.rarity >= top - 2 && !ban.includes(i.id)); const kinds = [["herb", 3], ["pill", 3.2], ["material", 2.6], ["talisman", 2], ["weapon", 0.5], ["armor", 0.8], ["artifact", 0.3], ["core", 1.2]]; const n = 2 + (chance(0.4) ? 1 : 0) + (tier >= 6 ? 1 : 0);
+  for (let i = 0; i < n; i++) { let list = [], k; for (let t = 0; t < 6 && !list.length; t++) { k = weighted(kinds, (x) => x[1])[0]; list = near(k, ["bandit_token", "sect_founding_token", "emperor_seal_fragment", "jade_key", "memory_shard", "immortal_ascension_pill"]); } if (!list.length) continue; const it = pick(list); const many = ["weapon", "armor", "artifact"].includes(k) ? 1 : Math.max(1, randInt(1, 2 + Math.floor((top - it.rarity) * 1.5))); out.push([it.id, k === "pill" ? 1 : many]); }
+  if (chance(0.16)) out.push(["manual", 1]); if (chance(0.05 + tier * 0.012)) out.push(["jade_key", 1]); if (tier >= 4 && chance(0.03 + tier * 0.008)) out.push([pick(["root_dew", "marrow_lotus", "enlightenment_leaf", "bloodline_fragment"]), 1]); return out;
+}
+export function openCoffer(p, block, tier, first) {
+  const at = V.add(block.location, { x: 0.5, y: 0.6, z: 0.5 }), d = data(p); sound("stone_grind", block.dimension, at, 0.8, 1.2); particle("treasure", block.dimension, at, { color: "yang", radius: 0.6 }); d.log.boxes++; touch(p, "log"); const list = cofferLoot(p, tier); const k = `first_${first?.id}`; if (first && !d.misc[k]) { d.misc[k] = 1; touch(p, "misc"); for (const [i, n] of Object.entries(first.items)) list.unshift([i, n]); }
+  later(8, () => { if (!ok(p)) return; const got = []; const v = Math.round(6 * Math.pow(1.62, tier) * (0.7 + Math.random() * 0.8)); giveStones(p, v); got.push(`§b${v} spirit stones' worth`); for (const [id, n] of list) { if (id === "manual") { const s = rollDrop(p, ["manual", 9, 1, 1, tier >= 9 ? "heaven" : tier >= 6 ? "abyss" : tier >= 5 ? "battlefield" : tier >= 3 ? "crimson" : "wander"], 0, 1); if (s) { giveStack(p, s); got.push(`§6${s.nameTag ?? "a technique manual"}`); } } else { give(p, id, n); got.push(`${RARITY[ITEM[id]?.rarity ?? 1].color}${n > 1 ? n + "x " : ""}${itemName(id)}`); } } say(p, `§eThe coffer opens. §7You find ${got.join("§7, ")}§7.`); sound("light_chime", block.dimension, at, 0.9); emit("coffer", p, tier); });
+}

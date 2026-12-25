@@ -9,7 +9,9 @@ import { REGIONS, REGION, REGION_BY_BIOME, TRIAL_DIM } from "../data/regions.js"
 import { REALMS } from "../data/realms.js";
 import { say, gainInsight } from "../systems/progress.js";
 
+/** @type {(dim: any, loc: any) => any} */ let override = () => undefined; /** Built sites keep the nature of their region even where an older world has another biome. */ export const setRegionOverride = (fn) => { override = fn; };
 export function regionAt(dim, loc) {
+  if (dim.id === "minecraft:overworld") { const o = override(dim, loc); if (o) return o; }
   if (dim.id === "minecraft:overworld") { let b; try { b = dim.getBiome(loc)?.id; } catch { return undefined; } return REGION_BY_BIOME[b] ?? REGION.mortal; }
   return REGIONS.find((r) => r.dim === dim.id && r.id !== "mortal");
 }

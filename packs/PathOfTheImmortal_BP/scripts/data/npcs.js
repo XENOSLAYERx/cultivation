@@ -125,4 +125,11 @@ export const RIDDLES = [
   { q: "The more you take, the more you leave behind.", a: ["Breaths", "Debts", "Footsteps", "Pills"], c: 2 },
   { q: "I follow the honest and the thief alike, and only darkness sets me free.", a: ["Guilt", "A dog", "Heaven's gaze", "A shadow"], c: 3 },
   { q: "I speak every language, never first.", a: ["An echo", "A mirror", "A merchant", "A ghost"], c: 0 },
+  { q: "Two brothers live on either side of one hill. Neither has ever seen the other.", a: ["Sun and moon", "Two eyes", "Rival sects", "Your feet"], c: 1 },
+  { q: "Feed me and I live. Give me a drink and I die.", a: ["A furnace beast", "A debt", "A fire", "A grudge"], c: 2 },
+  { q: "The poor have me. The rich need me. Eat me, and you will starve.", a: ["Pride", "Silence", "Dust", "Nothing"], c: 3 },
+  { q: "I have cities without people, rivers without water, and forests without a single leaf.", a: ["A map", "The Abyss", "A dream", "A painting of Fu Bao's promises"], c: 0 },
+  { q: "He who makes me sells me. He who buys me never uses me. He who uses me never knows it.", a: ["A forbidden manual", "A coffin", "A bad pill", "An oath"], c: 1 },
+  { q: "Everyone gives me away before they keep me.", a: ["Spirit stones", "A name", "A promise", "Advice"], c: 2 },
+  { q: "Nine tailors stitch all winter and never use a thread.", a: ["Nine elders gossiping", "Spiders", "Needles of rain", "Snowflakes"], c: 3 },
 ];

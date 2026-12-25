@@ -59,13 +59,13 @@ export const loaded = (id) => cache.get(id);
 let W = null;
 const WORLD_DEFAULT = () => ({ v: 1, seed: 0, sites: {}, cells: {}, sects: {}, tourney: { day: -1, open: false }, gates: {}, bossAt: {}, endings: {}, arrays: [], stash: {} });
 export function worldData() {
-  if (W) return W; let raw; try { raw = world.getDynamicProperty("poti:world"); } catch { return WORLD_DEFAULT(); }
+  if (W) return W; let raw; try { raw = world.getDynamicProperty("poti:world"); const n = Number(world.getDynamicProperty("poti:world_n") ?? 0); if (n > 1) for (let i = 1; i < n; i++) raw += world.getDynamicProperty("poti:world_" + i) ?? ""; } catch { return WORLD_DEFAULT(); }
   try { W = fill(WORLD_DEFAULT(), typeof raw === "string" ? JSON.parse(raw) : undefined); } catch (e) { report("world save unreadable", e); W = WORLD_DEFAULT(); }
   return W;
 }
 let worldDirty = false;
 export const touchWorld = () => { worldDirty = true; };
-export function saveWorld() { if (!W || !worldDirty) return; worldDirty = false; world.setDynamicProperty("poti:world", JSON.stringify(W)); }
+export function saveWorld() { if (!W || !worldDirty) return; worldDirty = false; const raw = JSON.stringify(W), n = Math.max(1, Math.ceil(raw.length / MAX)); for (let i = 0; i < n; i++) world.setDynamicProperty(i ? "poti:world_" + i : "poti:world", raw.slice(i * MAX, i * MAX + MAX)); world.setDynamicProperty("poti:world_n", n); }
 
 export function startStore() {
   let i = 0;
