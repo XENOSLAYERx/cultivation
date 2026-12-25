@@ -1,0 +1,30 @@
+// How long do equal opponents last? A scripted fighter with typical gear who never dodges: the worst case for the player.
+import { ItemStack, EquipmentSlot } from "@minecraft/server";
+import { world, system, sleep, log, run, bot, arena, data, check } from "./harness.js";
+import { PART } from "./part.js";
+import { BOSSES, ENEMIES, BEASTS } from "../data/creatures.js";
+import { TECHNIQUES, INTENT_LEVELS } from "../data/techniques.js";
+import { V, hpOf, alive, ok } from "../core/util.js";
+import { stats } from "../core/stats.js";
+import { setRefine } from "../core/inv.js";
+import { touch } from "../core/store.js";
+import { cast, cdLeft, costFor } from "../systems/techniques.js";
+import { summonBoss, fightOf } from "../systems/bosses.js";
+import { setLevel } from "../systems/combat.js";
+import { learnMethod } from "../systems/progress.js";
+import { CONFIG } from "../core/config.js";
+CONFIG.spawnCapWorld = 0;
+const gear = (r) => ({ w: ["iron_spirit_sword", "iron_spirit_sword", "azure_cloud_sword", "azure_cloud_sword", "frostmoon_sword", "frostmoon_sword", "thunder_judge", "thunder_judge", "void_edge", "void_edge", "void_edge", "dragon_king_sword", "first_dawn_sword", "first_dawn_sword"][r], a: ["", "wayfarer", "wayfarer", "cloudsilk", "cloudsilk", "flameguard", "flameguard", "starwoven", "starwoven", "starwoven", "immortal", "immortal", "immortal", "immortal"][r] });
+function dress(p, r, s) {
+  const d = data(p), c = d.core; Object.assign(c, { examined: true, root: "metal_fire", r, s, body: Math.min(9, Math.round(r * 0.6)), qi: 1e6 }); if (!stats(p).root) c.root = "metal"; learnMethod(p, "breath_of_dawn", true); d.tech.intent = INTENT_LEVELS[Math.min(INTENT_LEVELS.length - 1, Math.round(r * 0.6))].xp; const G = gear(r); const inv = p.getComponent("minecraft:inventory").container; inv.clearAll(); const w = new ItemStack("poti:" + G.w, 1); setRefine(w, Math.min(8, Math.floor(r * 0.6))); inv.setItem(0, w); p.selectedSlotIndex = 0; const q = p.getComponent("minecraft:equippable"); if (G.a) for (const [slot, n] of [[EquipmentSlot.Head, "crown"], [EquipmentSlot.Chest, "robe"], [EquipmentSlot.Legs, "sash"], [EquipmentSlot.Feet, "boots"]]) q.setEquipment(slot, new ItemStack(`poti:${G.a}_${n}`, 1));
+  const n = r < 2 ? 3 : r < 6 ? 4 : 5; const pool = TECHNIQUES.filter((t) => t.realm <= r && ["sword", "elemental", "fist", "palm", "spear"].includes(t.cat)).sort((a, b) => b.realm - a.realm).slice(0, n); for (const t of pool) d.tech.known[t.id] = 260; touch(p, "core", "tech"); d.rt.statDirty = true; return pool.map((t) => t.id);
+}
+async function duel(p, e, arts, max, mid) {
+  const d = data(p); let taken = 0, worst = 0, hits = 0, shots = 0; const H = hpOf(p); H.set(H.max); let last = H.max; const t0 = system.currentTick, h0 = hpOf(e).cur; const fight = fightOf(e); let k = 0; const watch = system.runInterval(() => { if (!ok(p)) return; const c = hpOf(p); if (c.cur < last - 0.05) { const v = last - c.cur; taken += v; worst = Math.max(worst, v); hits++; if (c.cur <= 0) shots++; } if (c.cur > 0 && c.cur < c.max) c.set(c.max); last = c.max; }, 1);
+  while (alive(e) && system.currentTick - t0 < max * 20) { await sleep(4); k++; if (!alive(p)) { try { p.respawn(); } catch { /* wait */ } await sleep(10); if (ok(p)) { p.teleport(mid); d.core.qi = stats(p).qiMax * 0.5; } last = hpOf(p).max; continue; } if (!alive(e)) break; if (V.dist(p.location, mid) > 24) p.teleport(mid); const gap = V.dist(p.location, e.location); p.lookAtEntity(e); if (gap > 3.4) { try { p.navigateToLocation(e.location, 1); } catch { /* off mesh */ } } else p.stopMoving(); if (k % 3 === 0 && gap < 4.2) p.attack(); if (k % 5 === 0) { const t = arts.find((id) => cdLeft(p, id) <= 0 && d.core.qi >= costFor(p, TECHNIQUES.find((x) => x.id === id))); if (t && gap < 9) try { cast(p, t); } catch (x) { log("cast", t, String(x)); } } void fight; }
+  system.clearRun(watch); const sec = (system.currentTick - t0) / 20; const left = alive(e) ? hpOf(e).cur / h0 : 0; const ttk = left < 1 ? sec / (1 - left) : Infinity; return { ttk, die: taken ? H.max / (taken / sec) : Infinity, worst: worst / H.max, hits, shots, sec, left, hp: H.max };
+}
+const f = (x) => (Number.isFinite(x) ? x.toFixed(0) : "inf");
+async function boss(row, i) { const a = await arena(200 + i * 170, 300 + (PART % 4) * 260, 24); a.dim.runCommand("gamerule keepinventory true"); const p = await bot("B" + i, a, { x: 0, z: 6 }); const r = Math.max(row.realm, 1), arts = dress(p, r, 5); await sleep(5); data(p).rt.statDirty = true; await sleep(30); data(p).core.qi = stats(p).qiMax; const F = summonBoss(row.id, a.dim, a.c, p); if (!F) return log("no boss", row.id); await sleep(30); const x = await duel(p, F.e, arts, 46, a.c); log("BOSS", row.id, `r${r} hp${x.hp} def${stats(p).def.toFixed(2)} | kill ${f(x.ttk)}s | careless death ${f(x.die)}s | worst hit ${(x.worst * 100).toFixed(0)}% hits ${x.hits} deaths ${x.shots} phase ${F.phase}`); check("lasts " + row.id, x.ttk > 35 && x.ttk < 260 && x.die > 8, `${f(x.ttk)} ${f(x.die)}`); }
+async function foe(row, i) { const a = await arena(200 + i * 60, 1900 + (PART % 4) * 90, 14); a.dim.runCommand("gamerule keepinventory true"); const r = Math.max(1, Math.round((row.realm[0] + row.realm[1]) / 2)); const p = await bot("E" + i, a, { x: 0, z: 5 }); const arts = dress(p, r, 5); await sleep(34); data(p).core.qi = stats(p).qiMax; const e = a.dim.spawnEntity("poti:" + row.id, a.c); setLevel(e, r, 5, {}); await sleep(10); const x = await duel(p, e, arts, 24, a.c); log("FOE", row.id, `r${r} hp${x.hp} def${stats(p).def.toFixed(2)} | kill ${f(x.ttk)}s | careless death ${f(x.die)}s | worst ${(x.worst * 100).toFixed(0)}%`); }
+run("balance" + PART, async () => { world.getDimension("overworld").runCommand("gamerule domobspawning false"); world.getDimension("overworld").runCommand("difficulty normal"); if (PART < 4) await Promise.all(BOSSES.filter((_, i) => i % 4 === PART).map(boss)); else await Promise.all([...ENEMIES.filter((e) => e.id !== "spectral_soldier"), ...BEASTS].filter((_, i) => i % 2 === PART - 4).map(foe)); });

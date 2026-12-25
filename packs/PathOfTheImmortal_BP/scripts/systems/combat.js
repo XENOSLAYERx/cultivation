@@ -22,12 +22,17 @@ const DIFF = { [Difficulty.Peaceful]: 0.7, [Difficulty.Easy]: 0.75, [Difficulty.
 let diff = 1, diffAt = -999; const difficulty = () => { if (now() - diffAt > 200) { diffAt = now(); diff = DIFF[world.getDifficulty()] ?? 1; } return diff; };
 /** Stores a creature's cultivation on the entity itself so it survives reloads. */
 export function setLevel(e, r, s = 1, o = {}) { e.setDynamicProperty("poti:lv", JSON.stringify([r, s, o.variant ?? 0, o.hp ?? 1, o.atk ?? 1, o.owner ?? "", o.elite ?? ""])); profiles.delete(e.id); return profile(e); }
+/**
+ * Players grow more than their power number says: weapons, techniques, intent and gear add up. This keeps an equal
+ * opponent a matter of several seconds at every realm. Bosses carry their own values (tough, bite) in data/creatures.js.
+ */
+const toughness = (r, id) => (id === "heart_demon" ? 6.6 * Math.pow(1.17, r) : 2.5 * Math.pow(1.14, r));
 export function profile(e) {
   let f = profiles.get(e.id); if (f) return f; const type = e.typeId, c = CREATURE[type];
   if (!c && type !== "poti:duelist") { f = { vanilla: true, r: 0, s: 1, power: TOUGH[type] ?? 1, hp: 1, atk: 1, def: 0, el: null, name: null }; profiles.set(e.id, f); return f; }
   let lv; try { const raw = e.getDynamicProperty("poti:lv"); lv = raw ? JSON.parse(String(raw)) : null; } catch { lv = null; }
   const mid = c ? (Array.isArray(c.realm) ? c.realm[0] : c.realm) : 1; const [r, s, variant, hp, atk, owner, elite] = lv ?? [mid, c?.stage ?? 3, 0, 1, 1, "", ""];
-  const va = VARIANTS[variant] ?? VARIANTS[0]; f = { c, r, s, variant, power: powerOf(r, s), hp: hp * va.hp, atk: atk * va.atk, def: c?.type === "boss" ? 0.12 : c?.heavy ? 0.15 : 0, el: c?.el ?? null, owner, elite, name: c?.name, base: c?.atk ?? 5 };
+  const va = VARIANTS[variant] ?? VARIANTS[0]; f = { c, r, s, variant, power: powerOf(r, s), hp: hp * va.hp * (owner ? 1 : c?.tough ?? toughness(r, c?.id)), atk: atk * va.atk * (c?.bite ?? 1), def: c?.type === "boss" ? 0.12 : c?.heavy ? 0.15 : 0, el: c?.el ?? null, owner, elite, name: c?.name, base: c?.atk ?? 5 };
   if (lv) profiles.set(e.id, f); return f;
 }
 export const forgetProfile = (id) => { profiles.delete(id); last.delete(id); credit.delete(id); stun.delete(id); marks.delete(id); vuln.delete(id); };
@@ -106,7 +111,7 @@ function land(p, target, dmg, o) {
 }
 /** A companion's skill: the beast's cultivation, the owner's bonuses, and credit to the owner. */
 export function allyHit(p, e, target, base, o = {}) {
-  if (!alive(target) || !ok(e) || !isFoe(p, target, true)) return 0; const f = profile(e), t = isPlayer(target) ? { power: stats(target).power, def: 0, hp: 1.8, el: null } : profile(target), st = stats(p); let mul = f.atk * (1 + st.beastDmg) * (1 + st.allDmg * 0.5); if (t.el && OVERCOMES[o.el]?.includes(t.el)) mul *= 1.2; const vx = vuln.get(target.id); if (vx && vx.until > now()) mul *= vx.mul;
+  if (!alive(target) || !ok(e) || !isFoe(p, target, true)) return 0; const f = profile(e), t = isPlayer(target) ? { power: stats(target).power, def: 0, hp: 1.8, el: null } : profile(target), st = stats(p); let mul = f.atk * (1 + st.beastDmg) * (1 + st.allDmg * 0.5) * (1 + f.r * 0.09); if (t.el && OVERCOMES[o.el]?.includes(t.el)) mul *= 1.2; const vx = vuln.get(target.id); if (vx && vx.until > now()) mul *= vx.mul;
   const dmg = (base * mul * clamp(f.power / t.power, 0.1, 8) * (1 - t.def) * rand(0.94, 1.06)) / t.hp; credit.set(target.id, { p: p.id, cat: "beast", el: o.el, at: now() }); const real = inflict(target, dmg, e); emit("dealt", p, target, real, { cat: "beast", el: o.el, dot: true }); return real;
 }
 /** Harm from a creature. Works on players, companions and summoned allies alike. */
