@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:cleansing_talisman"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:blank_talisman"
+   },
+   {
+    "item": "poti:moonflower"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:blank_talisman"
+   }
+  ],
+  "result": {
+   "item": "poti:cleansing_talisman",
+   "count": 1
+  }
+ }
+}

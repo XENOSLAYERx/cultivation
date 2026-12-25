@@ -1,0 +1,56 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:broken_blade",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.cross",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_broken_blade",
+     "render_method": "alpha_test",
+     "ambient_occlusion": 0.0,
+     "face_dimming": false
+    }
+   },
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -6,
+     0,
+     -6
+    ],
+    "size": [
+     12,
+     13,
+     12
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#7f8a90",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.92,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 0.4
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:loot": "loot_tables/poti/blocks/broken_blade.json",
+   "minecraft:display_name": "tile.poti:broken_blade.name"
+  }
+ }
+}

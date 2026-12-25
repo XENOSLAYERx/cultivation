@@ -1,0 +1,22 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:scorpion_stinger",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_scorpion_stinger"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:scorpion_stinger.name"
+   },
+   "minecraft:max_stack_size": 64
+  }
+ }
+}

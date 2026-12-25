@@ -1,0 +1,74 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.poti.fx_ring",
+    "texture_width": 128,
+    "texture_height": 64,
+    "visible_bounds_width": 20,
+    "visible_bounds_height": 20,
+    "visible_bounds_offset": [
+     0,
+     9.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -24,
+        0.3,
+        -24
+       ],
+       "size": [
+        48,
+        0,
+        48
+       ],
+       "uv": {
+        "up": {
+         "uv": [
+          0.0,
+          0.0
+         ],
+         "uv_size": [
+          48.0,
+          48.0
+         ]
+        },
+        "down": {
+         "uv": [
+          48.0,
+          0.0
+         ],
+         "uv_size": [
+          48.0,
+          48.0
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

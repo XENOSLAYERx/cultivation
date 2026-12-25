@@ -1,0 +1,38 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:single_block_feature": {
+  "description": {
+   "identifier": "poti:wild_frost_petal_feature"
+  },
+  "places_block": {
+   "name": "poti:herb_frost_petal",
+   "states": {
+    "poti:growth": 2
+   }
+  },
+  "enforce_survivability_rules": false,
+  "enforce_placement_rules": false,
+  "may_attach_to": {
+   "bottom": [
+    {
+     "name": "minecraft:snow"
+    },
+    {
+     "name": "minecraft:grass_block"
+    },
+    {
+     "name": "minecraft:dirt"
+    },
+    {
+     "name": "minecraft:stone"
+    }
+   ]
+  },
+  "may_replace": [
+   "minecraft:air",
+   "minecraft:short_grass",
+   "minecraft:fern",
+   "minecraft:snow_layer"
+  ]
+ }
+}

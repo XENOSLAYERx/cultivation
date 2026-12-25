@@ -1,0 +1,27 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:void_orchid",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_void_orchid"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:void_orchid.name"
+   },
+   "minecraft:max_stack_size": 64,
+   "minecraft:interact_button": "Study",
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:should_despawn": false
+  }
+ }
+}

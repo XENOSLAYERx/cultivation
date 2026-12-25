@@ -1,0 +1,40 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:azure_jade_ore",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_azure_jade_ore",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#3fb891",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 6.72,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 1.4
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:loot": "loot_tables/poti/blocks/azure_jade_ore.json",
+   "minecraft:display_name": "tile.poti:azure_jade_ore.name"
+  }
+ }
+}

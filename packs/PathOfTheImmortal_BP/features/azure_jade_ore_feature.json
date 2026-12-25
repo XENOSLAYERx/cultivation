@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:ore_feature": {
+  "description": {
+   "identifier": "poti:azure_jade_ore_feature"
+  },
+  "count": 5,
+  "replace_rules": [
+   {
+    "places_block": "poti:azure_jade_ore",
+    "may_replace": [
+     "minecraft:stone",
+     "minecraft:deepslate",
+     "minecraft:granite",
+     "minecraft:diorite",
+     "minecraft:andesite",
+     "minecraft:tuff"
+    ]
+   }
+  ]
+ }
+}

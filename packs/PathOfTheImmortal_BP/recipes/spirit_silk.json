@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:spirit_silk"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "SSS",
+   "SGS",
+   "SSS"
+  ],
+  "key": {
+   "S": {
+    "item": "minecraft:string"
+   },
+   "G": {
+    "item": "poti:spirit_stone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "result": {
+   "item": "poti:spirit_silk",
+   "count": 2
+  }
+ }
+}

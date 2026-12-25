@@ -1,0 +1,123 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:refining_anvil",
+   "menu_category": {
+    "category": "construction"
+   },
+   "traits": {
+    "minecraft:placement_direction": {
+     "enabled_states": [
+      "minecraft:cardinal_direction"
+     ],
+     "y_rotation_offset": 180
+    }
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.poti.block_refining_anvil",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_block_refining_anvil",
+     "render_method": "alpha_test"
+    }
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -7,
+     0,
+     -6
+    ],
+    "size": [
+     14,
+     14,
+     12
+    ]
+   },
+   "minecraft:collision_box": {
+    "origin": [
+     -7,
+     0,
+     -6
+    ],
+    "size": [
+     14,
+     14,
+     12
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#444a55",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 4.8,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 1.0
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "poti:use": {},
+   "minecraft:display_name": "tile.poti:refining_anvil.name"
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       90,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       180,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       -90,
+       0
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

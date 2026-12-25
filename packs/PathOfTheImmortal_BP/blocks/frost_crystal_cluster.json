@@ -1,0 +1,57 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:frost_crystal_cluster",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.cross",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_frost_crystal_cluster",
+     "render_method": "alpha_test",
+     "ambient_occlusion": 0.0,
+     "face_dimming": false
+    }
+   },
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -6,
+     0,
+     -6
+    ],
+    "size": [
+     12,
+     13,
+     12
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:light_emission": 7,
+   "minecraft:map_color": "#a8e4ff",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 2.88,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 0.6
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:loot": "loot_tables/poti/blocks/frost_crystal_cluster.json",
+   "minecraft:display_name": "tile.poti:frost_crystal_cluster.name"
+  }
+ }
+}

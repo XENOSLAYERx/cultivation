@@ -1,0 +1,14 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_furnace": {
+  "description": {
+   "identifier": "poti:star_metal_smelt"
+  },
+  "tags": [
+   "furnace",
+   "blast_furnace"
+  ],
+  "input": "poti:star_metal_ore",
+  "output": "poti:star_metal"
+ }
+}

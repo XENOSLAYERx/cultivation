@@ -1,0 +1,35 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:thunder_judge",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_thunder_judge"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:thunder_judge.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:damage": 10,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "poti:weapon"
+    ]
+   },
+   "minecraft:swing_duration": {
+    "value": 0.32
+   },
+   "minecraft:interact_button": false
+  }
+ }
+}

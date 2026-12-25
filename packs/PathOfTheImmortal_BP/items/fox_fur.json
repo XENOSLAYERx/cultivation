@@ -1,0 +1,22 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:fox_fur",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_fox_fur"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:fox_fur.name"
+   },
+   "minecraft:max_stack_size": 64
+  }
+ }
+}

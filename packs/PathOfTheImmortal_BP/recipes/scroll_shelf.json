@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:scroll_shelf"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "PPP",
+   "BBB",
+   "PPP"
+  ],
+  "key": {
+   "P": {
+    "item": "poti:vermilion_planks"
+   },
+   "B": {
+    "item": "minecraft:paper"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:vermilion_planks"
+   }
+  ],
+  "result": {
+   "item": "poti:scroll_shelf",
+   "count": 1
+  }
+ }
+}

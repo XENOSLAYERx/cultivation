@@ -1,0 +1,65 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:meditation_cushion",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.poti.block_meditation_cushion",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_block_meditation_cushion",
+     "render_method": "alpha_test"
+    }
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -7,
+     0,
+     -7
+    ],
+    "size": [
+     14,
+     4,
+     14
+    ]
+   },
+   "minecraft:collision_box": {
+    "origin": [
+     -7,
+     0,
+     -7
+    ],
+    "size": [
+     14,
+     4,
+     14
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#7a4fc0",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.2,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_axe')"
+      },
+      "destroy_speed": 0.25
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:tags": [
+    "minecraft:is_axe_item_destructible"
+   ],
+   "poti:use": {},
+   "minecraft:display_name": "tile.poti:meditation_cushion.name"
+  }
+ }
+}

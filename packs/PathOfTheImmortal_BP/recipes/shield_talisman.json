@@ -1,0 +1,31 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:shield_talisman"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:blank_talisman"
+   },
+   {
+    "item": "minecraft:iron_ingot"
+   },
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:blank_talisman"
+   }
+  ],
+  "result": {
+   "item": "poti:shield_talisman",
+   "count": 1
+  }
+ }
+}

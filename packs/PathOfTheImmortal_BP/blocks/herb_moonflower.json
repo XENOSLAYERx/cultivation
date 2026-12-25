@@ -1,0 +1,137 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:herb_moonflower",
+   "menu_category": {
+    "category": "none",
+    "is_hidden_in_commands": false
+   },
+   "states": {
+    "poti:growth": {
+     "values": {
+      "min": 0,
+      "max": 2
+     }
+    }
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.cross",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_herb_moonflower_2",
+     "render_method": "alpha_test",
+     "ambient_occlusion": 0.0,
+     "face_dimming": false
+    }
+   },
+   "minecraft:placement_filter": {
+    "conditions": [
+     {
+      "allowed_faces": [
+       "up"
+      ],
+      "block_filter": [
+       {
+        "tags": "q.any_tag('dirt','grass','sand','snow','stone','poti:soil')"
+       },
+       "minecraft:grass_block",
+       "minecraft:dirt",
+       "minecraft:podzol",
+       "minecraft:mycelium",
+       "minecraft:snow",
+       "minecraft:moss_block",
+       "minecraft:sand",
+       "minecraft:red_sand",
+       "minecraft:coarse_dirt",
+       "minecraft:farmland",
+       "minecraft:mud",
+       "poti:spirit_soil",
+       "poti:abyss_turf",
+       "poti:immortal_turf",
+       "poti:blood_sand",
+       "poti:war_soil",
+       "poti:cloud_block",
+       "poti:heaven_marble",
+       "poti:abyss_stone"
+      ]
+     }
+    ]
+   },
+   "minecraft:liquid_detection": {
+    "detection_rules": [
+     {
+      "liquid_type": "water",
+      "on_liquid_touches": "popped"
+     }
+    ]
+   },
+   "minecraft:collision_box": false,
+   "minecraft:selection_box": {
+    "origin": [
+     -6,
+     0,
+     -6
+    ],
+    "size": [
+     12,
+     13,
+     12
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#5fae5a",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.24
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:loot": "loot_tables/poti/blocks/herb_moonflower.json",
+   "poti:herb": {},
+   "minecraft:display_name": "tile.poti:herb_moonflower.name"
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('poti:growth') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "poti_herb_moonflower_0",
+       "render_method": "alpha_test",
+       "ambient_occlusion": 0.0,
+       "face_dimming": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('poti:growth') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "poti_herb_moonflower_1",
+       "render_method": "alpha_test",
+       "ambient_occlusion": 0.0,
+       "face_dimming": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('poti:growth') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "poti_herb_moonflower_2",
+       "render_method": "alpha_test",
+       "ambient_occlusion": 0.0,
+       "face_dimming": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

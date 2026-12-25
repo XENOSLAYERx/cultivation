@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:stone_lion"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "S S",
+   "SGS",
+   "SSS"
+  ],
+  "key": {
+   "S": {
+    "item": "minecraft:smooth_stone"
+   },
+   "G": {
+    "item": "poti:spirit_stone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "result": {
+   "item": "poti:stone_lion",
+   "count": 1
+  }
+ }
+}

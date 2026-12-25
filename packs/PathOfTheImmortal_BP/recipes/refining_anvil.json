@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:refining_anvil"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "III",
+   " S ",
+   "BBB"
+  ],
+  "key": {
+   "I": {
+    "item": "poti:spirit_iron"
+   },
+   "S": {
+    "item": "poti:spirit_stone"
+   },
+   "B": {
+    "tag": "minecraft:stone_bricks"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_iron"
+   }
+  ],
+  "result": {
+   "item": "poti:refining_anvil",
+   "count": 1
+  }
+ }
+}

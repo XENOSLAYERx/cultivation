@@ -1,0 +1,31 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:fire_talisman_b"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:blank_talisman"
+   },
+   {
+    "item": "minecraft:coal"
+   },
+   {
+    "item": "minecraft:gunpowder"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:blank_talisman"
+   }
+  ],
+  "result": {
+   "item": "poti:fire_talisman",
+   "count": 2
+  }
+ }
+}

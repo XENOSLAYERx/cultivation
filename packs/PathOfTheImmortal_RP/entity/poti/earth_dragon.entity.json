@@ -1,0 +1,56 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:earth_dragon",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/dragon",
+    "radiant": "textures/entity/poti/dragon_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.dragon"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "sleep": "q.property('poti:state') == 1"
+     },
+     {
+      "idle": "q.property('poti:state') != 1"
+     },
+     {
+      "walk": "q.property('poti:state') != 1"
+     },
+     {
+      "attack": "v.attack_time > 0"
+     },
+     {
+      "look": "q.property('poti:state') != 1"
+     }
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.dragon.walk",
+    "idle": "animation.poti.dragon.idle",
+    "attack": "animation.poti.dragon.attack",
+    "pounce": "animation.poti.dragon.pounce",
+    "howl": "animation.poti.dragon.howl",
+    "rear": "animation.poti.dragon.rear",
+    "sleep": "animation.poti.dragon.sleep",
+    "breath": "animation.poti.dragon.breath",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_earth_dragon",
+    "texture_index": 0
+   }
+  }
+ }
+}

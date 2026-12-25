@@ -1,0 +1,248 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.poti.simple": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ]
+  },
+  "controller.render.poti.ghost": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": 0.35,
+    "g": 0.75,
+    "b": 1.0,
+    "a": 0.45
+   }
+  },
+  "controller.render.poti.boss": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": 1.0,
+    "g": 0.25,
+    "b": 0.1,
+    "a": "q.property('poti:state') >= 2 ? 0.10 + 0.08 * math.sin(q.life_time * 240) : 0.0"
+   }
+  },
+  "controller.render.poti.beast": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.skins[q.property('poti:variant') > 0 ? 1 : 0]"
+   ],
+   "arrays": {
+    "textures": {
+     "Array.skins": [
+      "Texture.default",
+      "Texture.radiant"
+     ]
+    }
+   }
+  },
+  "controller.render.poti.npc": {
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.s0",
+      "Texture.s1",
+      "Texture.s2",
+      "Texture.s3",
+      "Texture.s4",
+      "Texture.s5",
+      "Texture.s6",
+      "Texture.s7",
+      "Texture.s8",
+      "Texture.s9",
+      "Texture.s10",
+      "Texture.s11",
+      "Texture.s12",
+      "Texture.s13",
+      "Texture.s14",
+      "Texture.s15",
+      "Texture.s16",
+      "Texture.s17",
+      "Texture.s18",
+      "Texture.s19",
+      "Texture.s20",
+      "Texture.s21",
+      "Texture.s22",
+      "Texture.s23",
+      "Texture.s24",
+      "Texture.s25",
+      "Texture.s26",
+      "Texture.s27",
+      "Texture.s28",
+      "Texture.s29",
+      "Texture.s30",
+      "Texture.s31",
+      "Texture.s32",
+      "Texture.s33"
+     ]
+    },
+    "geometries": {
+     "Array.g": [
+      "Geometry.s0",
+      "Geometry.s1",
+      "Geometry.s2",
+      "Geometry.s3",
+      "Geometry.s4",
+      "Geometry.s5",
+      "Geometry.s6",
+      "Geometry.s7",
+      "Geometry.s8",
+      "Geometry.s9",
+      "Geometry.s10",
+      "Geometry.s11",
+      "Geometry.s12",
+      "Geometry.s13",
+      "Geometry.s14",
+      "Geometry.s15",
+      "Geometry.s16",
+      "Geometry.s17",
+      "Geometry.s18",
+      "Geometry.s19",
+      "Geometry.s20",
+      "Geometry.s21",
+      "Geometry.s22",
+      "Geometry.s23",
+      "Geometry.s24",
+      "Geometry.s25",
+      "Geometry.s26",
+      "Geometry.s27",
+      "Geometry.s28",
+      "Geometry.s29",
+      "Geometry.s30",
+      "Geometry.s31",
+      "Geometry.s32",
+      "Geometry.s33"
+     ]
+    }
+   },
+   "geometry": "Array.g[q.property('poti:skin')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.t[q.property('poti:skin')]"
+   ]
+  },
+  "controller.render.poti.fx": {
+   "arrays": {
+    "textures": {
+     "Array.t": [
+      "Texture.k0",
+      "Texture.k1",
+      "Texture.k2",
+      "Texture.k3",
+      "Texture.k4",
+      "Texture.k5",
+      "Texture.k6",
+      "Texture.k7",
+      "Texture.k8",
+      "Texture.k9",
+      "Texture.k10",
+      "Texture.k11",
+      "Texture.k12",
+      "Texture.k13",
+      "Texture.k14",
+      "Texture.k15",
+      "Texture.k16",
+      "Texture.k17",
+      "Texture.k18",
+      "Texture.k19",
+      "Texture.k20",
+      "Texture.k21"
+     ]
+    },
+    "geometries": {
+     "Array.g": [
+      "Geometry.k0",
+      "Geometry.k1",
+      "Geometry.k2",
+      "Geometry.k3",
+      "Geometry.k4",
+      "Geometry.k5",
+      "Geometry.k6",
+      "Geometry.k7",
+      "Geometry.k8",
+      "Geometry.k9",
+      "Geometry.k10",
+      "Geometry.k11",
+      "Geometry.k12",
+      "Geometry.k13",
+      "Geometry.k14",
+      "Geometry.k15",
+      "Geometry.k16",
+      "Geometry.k17",
+      "Geometry.k18",
+      "Geometry.k19",
+      "Geometry.k20",
+      "Geometry.k21"
+     ]
+    }
+   },
+   "geometry": "Array.g[q.property('poti:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.t[q.property('poti:kind')]"
+   ],
+   "ignore_lighting": true,
+   "color": {
+    "r": "q.property('poti:r')",
+    "g": "q.property('poti:g')",
+    "b": "q.property('poti:b')",
+    "a": "variable.fade"
+   }
+  },
+  "controller.render.poti.seat": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "ignore_lighting": true,
+   "color": {
+    "r": "q.property('poti:r')",
+    "g": "q.property('poti:g')",
+    "b": "q.property('poti:b')",
+    "a": "0.75 + 0.2 * math.sin(q.life_time * 90)"
+   }
+  }
+ }
+}

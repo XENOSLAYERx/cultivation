@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:jade_qilin",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/qilin",
+    "radiant": "textures/entity/poti/qilin_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.qilin"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.qilin.walk",
+    "idle": "animation.poti.qilin.idle",
+    "attack": "animation.poti.qilin.attack",
+    "pounce": "animation.poti.qilin.pounce",
+    "howl": "animation.poti.qilin.howl",
+    "rear": "animation.poti.qilin.rear",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_jade_qilin",
+    "texture_index": 0
+   }
+  }
+ }
+}

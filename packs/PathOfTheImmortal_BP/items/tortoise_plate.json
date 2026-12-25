@@ -1,0 +1,22 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:tortoise_plate",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_tortoise_plate"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:tortoise_plate.name"
+   },
+   "minecraft:max_stack_size": 64
+  }
+ }
+}

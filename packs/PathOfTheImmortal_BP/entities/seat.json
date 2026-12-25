@@ -1,0 +1,96 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "poti:seat",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "poti:r": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 0.4,
+     "client_sync": true
+    },
+    "poti:g": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 0.9,
+     "client_sync": true
+    },
+    "poti:b": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 0.8,
+     "client_sync": true
+    },
+    "poti:power": {
+     "type": "float",
+     "range": [
+      0.0,
+      4.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "poti",
+     "poti_fx",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.3,
+    "height": 0.2
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:transient": {},
+   "minecraft:conditional_bandwidth_optimization": {},
+   "minecraft:rideable": {
+    "seat_count": 1,
+    "family_types": [
+     "player"
+    ],
+    "interact_text": "action.interact.poti_meditate",
+    "seats": [
+     {
+      "position": [
+       0,
+       0.02,
+       0
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:dragon_king_sword",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_dragon_king_sword"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:dragon_king_sword.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:damage": 13,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "poti:weapon"
+    ]
+   },
+   "minecraft:swing_duration": {
+    "value": 0.32
+   },
+   "minecraft:interact_button": false,
+   "minecraft:glint": true,
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:should_despawn": false
+  }
+ }
+}

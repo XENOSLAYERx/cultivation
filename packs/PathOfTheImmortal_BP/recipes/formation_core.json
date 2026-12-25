@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:formation_core"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "GSG",
+   "SJS",
+   "GSG"
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:gold_ingot"
+   },
+   "S": {
+    "item": "poti:spirit_stone"
+   },
+   "J": {
+    "item": "poti:azure_jade"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:azure_jade"
+   }
+  ],
+  "result": {
+   "item": "poti:formation_core",
+   "count": 1
+  }
+ }
+}

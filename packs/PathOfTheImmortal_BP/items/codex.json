@@ -1,0 +1,27 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:codex",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_codex"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:codex.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:interact_button": "Open",
+   "minecraft:cooldown": {
+    "category": "poti_use",
+    "duration": 0.5
+   }
+  }
+ }
+}

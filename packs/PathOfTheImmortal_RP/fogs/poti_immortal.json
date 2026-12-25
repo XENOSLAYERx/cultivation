@@ -1,0 +1,28 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "poti:fog_immortal"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 36.0,
+    "fog_end": 190.0,
+    "fog_color": "#ffcf8a",
+    "render_distance_type": "fixed"
+   },
+   "weather": {
+    "fog_start": 18.0,
+    "fog_end": 152.0,
+    "fog_color": "#ffcf8a",
+    "render_distance_type": "fixed"
+   },
+   "water": {
+    "fog_start": 0.0,
+    "fog_end": 40.0,
+    "fog_color": "#ffb070",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

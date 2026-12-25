@@ -1,0 +1,26 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:heaven_dew",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_heaven_dew"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:heaven_dew.name"
+   },
+   "minecraft:max_stack_size": 64,
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:should_despawn": false
+  }
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "poti:abyss"
+  },
+  "components": {
+   "minecraft:sky_color": {
+    "sky_color": "#0d0716"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "poti:fog_abyss"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#2a1248"
+   },
+   "minecraft:grass_appearance": {
+    "color": "#5a3a8a"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#4a2a7a"
+   }
+  }
+ }
+}

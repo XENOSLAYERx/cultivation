@@ -1,0 +1,41 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:war_soil",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_war_soil",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#33302f",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.68,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_shovel')"
+      },
+      "destroy_speed": 0.35
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:tags": [
+    "minecraft:is_shovel_item_destructible",
+    "poti:soil",
+    "dirt"
+   ],
+   "minecraft:display_name": "tile.poti:war_soil.name"
+  }
+ }
+}

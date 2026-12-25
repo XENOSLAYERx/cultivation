@@ -1,0 +1,31 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:dao_seal"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:azure_jade"
+   },
+   {
+    "item": "poti:spirit_stone"
+   },
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:azure_jade"
+   }
+  ],
+  "result": {
+   "item": "poti:dao_seal",
+   "count": 1
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:sect_founding_token",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_sect_founding_token"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:sect_founding_token.name"
+   },
+   "minecraft:max_stack_size": 64,
+   "minecraft:interact_button": "Use",
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:should_despawn": false
+  }
+ }
+}

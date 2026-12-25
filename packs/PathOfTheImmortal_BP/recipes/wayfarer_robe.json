@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:wayfarer_robe"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "W W",
+   "WSW",
+   "WWW"
+  ],
+  "key": {
+   "W": {
+    "tag": "minecraft:wool"
+   },
+   "S": {
+    "item": "minecraft:leather"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:leather"
+   }
+  ],
+  "result": {
+   "item": "poti:wayfarer_robe",
+   "count": 1
+  }
+ }
+}

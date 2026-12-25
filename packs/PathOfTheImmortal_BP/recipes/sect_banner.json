@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:sect_banner"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "WWW",
+   "WGW",
+   " T "
+  ],
+  "key": {
+   "W": {
+    "tag": "minecraft:wool"
+   },
+   "G": {
+    "item": "poti:spirit_stone"
+   },
+   "T": {
+    "item": "minecraft:stick"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "result": {
+   "item": "poti:sect_banner",
+   "count": 1
+  }
+ }
+}

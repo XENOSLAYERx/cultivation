@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:vermilion_pillar"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "P",
+   "P",
+   "P"
+  ],
+  "key": {
+   "P": {
+    "item": "poti:vermilion_planks"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:vermilion_planks"
+   }
+  ],
+  "result": {
+   "item": "poti:vermilion_pillar",
+   "count": 3
+  }
+ }
+}

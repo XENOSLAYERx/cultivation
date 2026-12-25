@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "poti:crimson_desert"
+  },
+  "components": {
+   "minecraft:sky_color": {
+    "sky_color": "#e8a878"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "poti:fog_crimson_desert"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#b56a4a"
+   },
+   "minecraft:grass_appearance": {
+    "color": "#b58a4a"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#b07a3a"
+   }
+  }
+ }
+}

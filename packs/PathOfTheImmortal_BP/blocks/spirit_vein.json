@@ -1,0 +1,41 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:spirit_vein",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_spirit_vein",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:light_emission": 9,
+   "minecraft:map_color": "#58c8ee",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 12.0,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 2.5
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:loot": "loot_tables/poti/blocks/spirit_vein.json",
+   "minecraft:display_name": "tile.poti:spirit_vein.name"
+  }
+ }
+}

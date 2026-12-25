@@ -1,0 +1,23 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:star_compass",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_star_compass"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:star_compass.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:interact_button": "Equip"
+  }
+ }
+}

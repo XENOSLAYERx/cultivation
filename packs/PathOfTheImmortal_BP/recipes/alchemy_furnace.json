@@ -1,0 +1,36 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:alchemy_furnace"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "C C",
+   "CSC",
+   "BBB"
+  ],
+  "key": {
+   "C": {
+    "item": "minecraft:copper_ingot"
+   },
+   "S": {
+    "item": "poti:spirit_stone"
+   },
+   "B": {
+    "item": "minecraft:brick_block"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "result": {
+   "item": "poti:alchemy_furnace",
+   "count": 1
+  }
+ }
+}

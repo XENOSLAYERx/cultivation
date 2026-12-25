@@ -1,0 +1,64 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:roof_dark_slab",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.poti.slab",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_roof_dark",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -8,
+     0,
+     -8
+    ],
+    "size": [
+     16,
+     8,
+     16
+    ]
+   },
+   "minecraft:collision_box": {
+    "origin": [
+     -8,
+     0,
+     -8
+    ],
+    "size": [
+     16,
+     8,
+     16
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:map_color": "#3a4048",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 3.84,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 0.8
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:display_name": "tile.poti:roof_dark_slab.name"
+  }
+ }
+}

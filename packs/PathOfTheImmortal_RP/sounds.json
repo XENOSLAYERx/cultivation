@@ -1,0 +1,404 @@
+{
+ "entity_sounds": {
+  "entities": {
+   "poti:bandit": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:bandit_archer": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:rogue_cultivator": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:demon_cultivator": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:war_wraith": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:abyss_crawler": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": "mob.spider.step",
+     "ambient": "poti.chitter"
+    }
+   },
+   "poti:heavenly_soldier": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:corrupted_immortal": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:spectral_soldier": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:tomb_sentinel": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "hit.stone",
+     "death": "dig.stone",
+     "step": "mob.irongolem.walk"
+    }
+   },
+   "poti:cloud_wolf": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step",
+     "ambient": "poti.wolf_howl"
+    }
+   },
+   "poti:flamehorn_deer": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step"
+    }
+   },
+   "poti:thunder_serpent": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": "mob.spider.step",
+     "ambient": "poti.hiss"
+    }
+   },
+   "poti:golden_eagle": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.parrot.hurt",
+     "death": "mob.parrot.death",
+     "ambient": "poti.screech"
+    }
+   },
+   "poti:jade_tortoise": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "hit.stone",
+     "death": "dig.stone",
+     "step": "mob.irongolem.walk"
+    }
+   },
+   "poti:shadow_panther": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step",
+     "ambient": "poti.beast_growl"
+    }
+   },
+   "poti:crimson_scorpion": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": "mob.spider.step",
+     "ambient": "poti.chitter"
+    }
+   },
+   "poti:moon_fox": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step",
+     "ambient": "poti.fox_cry"
+    }
+   },
+   "poti:abyss_moth": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:jade_qilin": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step"
+    }
+   },
+   "poti:earth_dragon": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "hit.stone",
+     "death": "dig.stone",
+     "step": "mob.irongolem.walk",
+     "ambient": "poti.beast_growl"
+    }
+   },
+   "poti:iron_saber_king": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:azure_roc": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.parrot.hurt",
+     "death": "mob.parrot.death"
+    }
+   },
+   "poti:ironback_sovereign": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step",
+     "ambient": "poti.beast_growl"
+    }
+   },
+   "poti:scorpion_empress": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.spider.say",
+     "death": "mob.spider.death",
+     "step": "mob.spider.step"
+    }
+   },
+   "poti:frost_matriarch": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.wolf.hurt",
+     "death": "mob.wolf.death",
+     "step": "mob.wolf.step",
+     "ambient": "poti.fox_cry"
+    }
+   },
+   "poti:oathbreaker_general": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:abyssal_maw": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death",
+     "ambient": "poti.dark_pulse"
+    }
+   },
+   "poti:heavenly_magistrate": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "hit.stone",
+     "death": "dig.stone",
+     "step": "mob.irongolem.walk"
+    }
+   },
+   "poti:hollow_emperor": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   },
+   "poti:heart_demon": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "mob.vex.hurt",
+     "death": "mob.vex.death"
+    }
+   },
+   "poti:tomb_guardian": {
+    "volume": 0.8,
+    "pitch": [
+     0.7,
+     0.85
+    ],
+    "events": {
+     "hurt": "hit.stone",
+     "death": "dig.stone",
+     "step": "mob.irongolem.walk"
+    }
+   },
+   "poti:duelist": {
+    "volume": 0.8,
+    "pitch": [
+     0.9,
+     1.1
+    ],
+    "events": {
+     "hurt": "game.player.hurt",
+     "death": "game.player.die",
+     "step": "step.grass"
+    }
+   }
+  }
+ }
+}

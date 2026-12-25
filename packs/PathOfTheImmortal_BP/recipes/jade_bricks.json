@@ -1,0 +1,29 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:jade_bricks"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "BB",
+   "BB"
+  ],
+  "key": {
+   "B": {
+    "item": "poti:jade_tiles"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:jade_tiles"
+   }
+  ],
+  "result": {
+   "item": "poti:jade_bricks",
+   "count": 4
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:body_tempering_pill_perfect",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_body_tempering_pill_perfect"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:body_tempering_pill_perfect.name"
+   },
+   "minecraft:max_stack_size": 16,
+   "minecraft:interact_button": "Swallow",
+   "minecraft:cooldown": {
+    "category": "poti_use",
+    "duration": 0.5
+   }
+  }
+ }
+}

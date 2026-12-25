@@ -1,0 +1,39 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:cloud_block",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_cloud_block",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#f8fbff",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.2,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_shovel')"
+      },
+      "destroy_speed": 0.25
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:tags": [
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "minecraft:display_name": "tile.poti:cloud_block.name"
+  }
+ }
+}

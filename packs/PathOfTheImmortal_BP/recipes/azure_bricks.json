@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:azure_bricks"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "SSS",
+   "SGS",
+   "SSS"
+  ],
+  "key": {
+   "S": {
+    "item": "minecraft:stone_bricks"
+   },
+   "G": {
+    "item": "poti:spirit_stone"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "result": {
+   "item": "poti:azure_bricks",
+   "count": 8
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:abyss_stone",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_abyss_stone",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#241a33",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 3.84,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 0.8
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:display_name": "tile.poti:abyss_stone.name"
+  }
+ }
+}

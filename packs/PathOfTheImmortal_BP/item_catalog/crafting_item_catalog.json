@@ -1,0 +1,410 @@
+{
+ "format_version": "1.21.60",
+ "minecraft:crafting_items_catalog": {
+  "categories": [
+   {
+    "category_name": "nature",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "poti:spirit_stone_ore",
+       "name": "poti:itemGroup.name.b_nature"
+      },
+      "items": [
+       "poti:spirit_stone_ore",
+       "poti:spirit_iron_ore",
+       "poti:azure_jade_ore",
+       "poti:star_metal_ore",
+       "poti:void_crystal_ore",
+       "poti:immortal_jade_ore",
+       "poti:abyss_turf",
+       "poti:immortal_turf",
+       "poti:blood_sand",
+       "poti:war_soil",
+       "poti:spirit_soil",
+       "poti:spirit_vein",
+       "poti:spirit_log",
+       "poti:blossom_leaves",
+       "poti:ginkgo_leaves",
+       "poti:jade_leaves",
+       "poti:crimson_crystal_cluster",
+       "poti:frost_crystal_cluster",
+       "poti:spirit_crystal_cluster",
+       "poti:void_crystal_cluster",
+       "poti:broken_blade"
+      ]
+     }
+    ]
+   },
+   {
+    "category_name": "construction",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "poti:jade_bricks",
+       "name": "poti:itemGroup.name.b_building"
+      },
+      "items": [
+       "poti:jade_bricks",
+       "poti:jade_tiles",
+       "poti:azure_bricks",
+       "poti:abyss_stone",
+       "poti:heaven_marble",
+       "poti:heaven_tiles",
+       "poti:immortal_jade_block",
+       "poti:vermilion_planks",
+       "poti:vermilion_pillar",
+       "poti:jade_pillar",
+       "poti:roof_azure",
+       "poti:roof_azure_stairs",
+       "poti:roof_azure_slab",
+       "poti:roof_gold",
+       "poti:roof_gold_stairs",
+       "poti:roof_gold_slab",
+       "poti:roof_dark",
+       "poti:roof_dark_stairs",
+       "poti:roof_dark_slab",
+       "poti:lattice",
+       "poti:cloud_block"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:rune_pillar",
+       "name": "poti:itemGroup.name.b_functional"
+      },
+      "items": [
+       "poti:rune_pillar",
+       "poti:alchemy_furnace",
+       "poti:refining_anvil",
+       "poti:root_monolith",
+       "poti:meditation_cushion",
+       "poti:formation_core",
+       "poti:formation_flag",
+       "poti:paper_lantern",
+       "poti:stone_lion",
+       "poti:incense_burner",
+       "poti:inheritance_altar",
+       "poti:challenge_gong",
+       "poti:realm_gate",
+       "poti:jade_coffer",
+       "poti:sect_banner",
+       "poti:scroll_shelf"
+      ]
+     }
+    ]
+   },
+   {
+    "category_name": "equipment",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "poti:codex",
+       "name": "poti:itemGroup.name.tool"
+      },
+      "items": [
+       "poti:codex",
+       "poti:dao_seal"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:slip_1",
+       "name": "poti:itemGroup.name.slip"
+      },
+      "items": [
+       "poti:slip_1",
+       "poti:slip_2",
+       "poti:slip_3",
+       "poti:slip_4",
+       "poti:slip_5",
+       "poti:slip_6"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:iron_spirit_sword",
+       "name": "poti:itemGroup.name.weapon"
+      },
+      "items": [
+       "poti:iron_spirit_sword",
+       "poti:azure_cloud_sword",
+       "poti:crimson_saber",
+       "poti:frostmoon_sword",
+       "poti:thunder_judge",
+       "poti:night_twin",
+       "poti:void_edge",
+       "poti:dragon_king_sword",
+       "poti:first_dawn_sword",
+       "poti:iron_spear",
+       "poti:river_spear",
+       "poti:sky_spear",
+       "poti:iron_gauntlet",
+       "poti:tiger_gauntlet",
+       "poti:titan_gauntlet",
+       "poti:verdant_staff",
+       "poti:moon_fan",
+       "poti:star_staff"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:wayfarer_crown",
+       "name": "poti:itemGroup.name.armor"
+      },
+      "items": [
+       "poti:wayfarer_crown",
+       "poti:wayfarer_robe",
+       "poti:wayfarer_sash",
+       "poti:wayfarer_boots",
+       "poti:cloudsilk_crown",
+       "poti:cloudsilk_robe",
+       "poti:cloudsilk_sash",
+       "poti:cloudsilk_boots",
+       "poti:flameguard_crown",
+       "poti:flameguard_robe",
+       "poti:flameguard_sash",
+       "poti:flameguard_boots",
+       "poti:starwoven_crown",
+       "poti:starwoven_robe",
+       "poti:starwoven_sash",
+       "poti:starwoven_boots",
+       "poti:immortal_crown",
+       "poti:immortal_robe",
+       "poti:immortal_sash",
+       "poti:immortal_boots"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:soul_bell",
+       "name": "poti:itemGroup.name.artifact"
+      },
+      "items": [
+       "poti:soul_bell",
+       "poti:jade_gourd",
+       "poti:thunder_drum",
+       "poti:truth_mirror",
+       "poti:sand_hourglass",
+       "poti:phoenix_plume",
+       "poti:tortoise_seal",
+       "poti:blood_pearl",
+       "poti:star_compass",
+       "poti:beast_flute",
+       "poti:void_ring",
+       "poti:sword_case",
+       "poti:cauldron_seal",
+       "poti:hollow_crown"
+      ]
+     }
+    ]
+   },
+   {
+    "category_name": "items",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "poti:spirit_stone",
+       "name": "poti:itemGroup.name.currency"
+      },
+      "items": [
+       "poti:spirit_stone",
+       "poti:spirit_stone_mid",
+       "poti:spirit_stone_high",
+       "poti:spirit_stone_supreme"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:beast_core_minor",
+       "name": "poti:itemGroup.name.core"
+      },
+      "items": [
+       "poti:beast_core_minor",
+       "poti:beast_core_fine",
+       "poti:beast_core_grand",
+       "poti:beast_core_sovereign"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:spirit_iron",
+       "name": "poti:itemGroup.name.material"
+      },
+      "items": [
+       "poti:spirit_iron",
+       "poti:star_metal",
+       "poti:immortal_jade",
+       "poti:azure_jade",
+       "poti:crimson_crystal",
+       "poti:frost_essence",
+       "poti:war_spirit_shard",
+       "poti:void_crystal",
+       "poti:heaven_dew",
+       "poti:immortal_essence",
+       "poti:emperor_seal_fragment",
+       "poti:spirit_silk",
+       "poti:wolf_fang",
+       "poti:flame_antler",
+       "poti:serpent_scale",
+       "poti:golden_feather",
+       "poti:fox_fur",
+       "poti:scorpion_stinger",
+       "poti:ape_heart",
+       "poti:tortoise_plate",
+       "poti:dragon_scale",
+       "poti:demon_ash",
+       "poti:bandit_token",
+       "poti:blank_talisman",
+       "poti:jade_key",
+       "poti:memory_shard",
+       "poti:sect_founding_token"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:bloodline_fragment",
+       "name": "poti:itemGroup.name.destiny"
+      },
+      "items": [
+       "poti:bloodline_fragment",
+       "poti:root_dew",
+       "poti:marrow_lotus",
+       "poti:enlightenment_leaf"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:manual_mortal",
+       "name": "poti:itemGroup.name.manual"
+      },
+      "items": [
+       "poti:manual_mortal",
+       "poti:manual_profound",
+       "poti:manual_earth",
+       "poti:manual_heaven",
+       "poti:manual_saint",
+       "poti:manual_emperor",
+       "poti:manual_immortal",
+       "poti:manual_divine"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:spirit_grass",
+       "name": "poti:itemGroup.name.herb"
+      },
+      "items": [
+       "poti:spirit_grass",
+       "poti:jade_ginseng",
+       "poti:cloud_mushroom",
+       "poti:moonflower",
+       "poti:dragon_fern",
+       "poti:ember_blossom",
+       "poti:frost_petal",
+       "poti:thunder_root",
+       "poti:soul_flower",
+       "poti:void_orchid",
+       "poti:golden_lotus",
+       "poti:immortal_peony"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:qi_recovery_pill",
+       "name": "poti:itemGroup.name.pill"
+      },
+      "items": [
+       "poti:qi_recovery_pill",
+       "poti:qi_recovery_pill_fine",
+       "poti:qi_recovery_pill_superior",
+       "poti:qi_recovery_pill_perfect",
+       "poti:healing_pill",
+       "poti:healing_pill_fine",
+       "poti:healing_pill_superior",
+       "poti:healing_pill_perfect",
+       "poti:qi_gathering_pill",
+       "poti:qi_gathering_pill_fine",
+       "poti:qi_gathering_pill_superior",
+       "poti:qi_gathering_pill_perfect",
+       "poti:body_tempering_pill",
+       "poti:body_tempering_pill_fine",
+       "poti:body_tempering_pill_superior",
+       "poti:body_tempering_pill_perfect",
+       "poti:clear_heart_pill",
+       "poti:clear_heart_pill_fine",
+       "poti:clear_heart_pill_superior",
+       "poti:clear_heart_pill_perfect",
+       "poti:meridian_mending_pill",
+       "poti:meridian_mending_pill_fine",
+       "poti:meridian_mending_pill_superior",
+       "poti:meridian_mending_pill_perfect",
+       "poti:battle_fury_pill",
+       "poti:battle_fury_pill_fine",
+       "poti:battle_fury_pill_superior",
+       "poti:battle_fury_pill_perfect",
+       "poti:dao_insight_pill",
+       "poti:dao_insight_pill_fine",
+       "poti:dao_insight_pill_superior",
+       "poti:dao_insight_pill_perfect",
+       "poti:beast_growth_pill",
+       "poti:beast_growth_pill_fine",
+       "poti:beast_growth_pill_superior",
+       "poti:beast_growth_pill_perfect",
+       "poti:foundation_pill",
+       "poti:foundation_pill_fine",
+       "poti:foundation_pill_superior",
+       "poti:foundation_pill_perfect",
+       "poti:golden_core_pill",
+       "poti:golden_core_pill_fine",
+       "poti:golden_core_pill_superior",
+       "poti:golden_core_pill_perfect",
+       "poti:nascent_soul_pill",
+       "poti:nascent_soul_pill_fine",
+       "poti:nascent_soul_pill_superior",
+       "poti:nascent_soul_pill_perfect",
+       "poti:soul_nourishment_pill",
+       "poti:soul_nourishment_pill_fine",
+       "poti:soul_nourishment_pill_superior",
+       "poti:soul_nourishment_pill_perfect",
+       "poti:void_piercing_pill",
+       "poti:void_piercing_pill_fine",
+       "poti:void_piercing_pill_superior",
+       "poti:void_piercing_pill_perfect",
+       "poti:dao_body_pill",
+       "poti:dao_body_pill_fine",
+       "poti:dao_body_pill_superior",
+       "poti:dao_body_pill_perfect",
+       "poti:mahayana_pill",
+       "poti:mahayana_pill_fine",
+       "poti:mahayana_pill_superior",
+       "poti:mahayana_pill_perfect",
+       "poti:tribulation_resistance_pill",
+       "poti:tribulation_resistance_pill_fine",
+       "poti:tribulation_resistance_pill_superior",
+       "poti:tribulation_resistance_pill_perfect",
+       "poti:immortal_ascension_pill",
+       "poti:immortal_ascension_pill_fine",
+       "poti:immortal_ascension_pill_superior",
+       "poti:immortal_ascension_pill_perfect"
+      ]
+     },
+     {
+      "group_identifier": {
+       "icon": "poti:fire_talisman",
+       "name": "poti:itemGroup.name.talisman"
+      },
+      "items": [
+       "poti:fire_talisman",
+       "poti:thunder_talisman",
+       "poti:shield_talisman",
+       "poti:escape_talisman",
+       "poti:contract_talisman",
+       "poti:cleansing_talisman"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

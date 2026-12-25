@@ -1,0 +1,65 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "§bPath of the Immortal §7[BP]",
+  "description": "Awaken a spiritual root, cultivate through fourteen realms, join a sect, bind spirit beasts and hold up the sky.",
+  "uuid": "effc9004-f664-5ba7-ab95-2e9c9f72b872",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   50
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "ce481386-df81-55e8-adf2-79e1269b69b8",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "entry": "scripts/main.js",
+   "uuid": "7e814a1b-79d5-54ea-a8ea-e92381a08568",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "e2942966-a22a-5c96-b9ac-dc72d5bb0890",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.0.0"
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Path of the Immortal"
+  ],
+  "license": "MIT",
+  "product_type": "addon"
+ }
+}

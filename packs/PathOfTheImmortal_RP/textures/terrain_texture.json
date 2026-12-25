@@ -1,0 +1,311 @@
+{
+ "resource_pack_name": "poti",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 4,
+ "texture_data": {
+  "poti_spirit_stone_ore": {
+   "textures": "textures/blocks/poti/spirit_stone_ore"
+  },
+  "poti_spirit_iron_ore": {
+   "textures": "textures/blocks/poti/spirit_iron_ore"
+  },
+  "poti_azure_jade_ore": {
+   "textures": "textures/blocks/poti/azure_jade_ore"
+  },
+  "poti_star_metal_ore": {
+   "textures": "textures/blocks/poti/star_metal_ore"
+  },
+  "poti_void_crystal_ore": {
+   "textures": "textures/blocks/poti/void_crystal_ore"
+  },
+  "poti_immortal_jade_ore": {
+   "textures": "textures/blocks/poti/immortal_jade_ore"
+  },
+  "poti_jade_bricks": {
+   "textures": "textures/blocks/poti/jade_bricks"
+  },
+  "poti_jade_tiles": {
+   "textures": "textures/blocks/poti/jade_tiles"
+  },
+  "poti_azure_bricks": {
+   "textures": "textures/blocks/poti/azure_bricks"
+  },
+  "poti_vermilion_planks": {
+   "textures": "textures/blocks/poti/vermilion_planks"
+  },
+  "poti_vermilion_pillar": {
+   "textures": "textures/blocks/poti/vermilion_pillar"
+  },
+  "poti_vermilion_pillar_top": {
+   "textures": "textures/blocks/poti/vermilion_pillar_top"
+  },
+  "poti_jade_pillar": {
+   "textures": "textures/blocks/poti/jade_pillar"
+  },
+  "poti_jade_pillar_top": {
+   "textures": "textures/blocks/poti/jade_pillar_top"
+  },
+  "poti_roof_azure": {
+   "textures": "textures/blocks/poti/roof_azure"
+  },
+  "poti_roof_gold": {
+   "textures": "textures/blocks/poti/roof_gold"
+  },
+  "poti_roof_dark": {
+   "textures": "textures/blocks/poti/roof_dark"
+  },
+  "poti_lattice": {
+   "textures": "textures/blocks/poti/lattice"
+  },
+  "poti_abyss_stone": {
+   "textures": "textures/blocks/poti/abyss_stone"
+  },
+  "poti_abyss_turf": {
+   "textures": "textures/blocks/poti/abyss_turf"
+  },
+  "poti_abyss_turf_side": {
+   "textures": "textures/blocks/poti/abyss_turf_side"
+  },
+  "poti_heaven_marble": {
+   "textures": "textures/blocks/poti/heaven_marble"
+  },
+  "poti_heaven_tiles": {
+   "textures": "textures/blocks/poti/heaven_tiles"
+  },
+  "poti_cloud_block": {
+   "textures": "textures/blocks/poti/cloud_block"
+  },
+  "poti_immortal_turf": {
+   "textures": "textures/blocks/poti/immortal_turf"
+  },
+  "poti_immortal_turf_side": {
+   "textures": "textures/blocks/poti/immortal_turf_side"
+  },
+  "poti_immortal_jade_block": {
+   "textures": "textures/blocks/poti/immortal_jade_block"
+  },
+  "poti_spirit_log": {
+   "textures": "textures/blocks/poti/spirit_log"
+  },
+  "poti_spirit_log_top": {
+   "textures": "textures/blocks/poti/spirit_log_top"
+  },
+  "poti_blossom_leaves": {
+   "textures": "textures/blocks/poti/blossom_leaves"
+  },
+  "poti_ginkgo_leaves": {
+   "textures": "textures/blocks/poti/ginkgo_leaves"
+  },
+  "poti_jade_leaves": {
+   "textures": "textures/blocks/poti/jade_leaves"
+  },
+  "poti_spirit_soil": {
+   "textures": "textures/blocks/poti/spirit_soil"
+  },
+  "poti_spirit_soil_side": {
+   "textures": "textures/blocks/poti/spirit_soil_side"
+  },
+  "poti_spirit_vein": {
+   "textures": "textures/blocks/poti/spirit_vein"
+  },
+  "poti_blood_sand": {
+   "textures": "textures/blocks/poti/blood_sand"
+  },
+  "poti_war_soil": {
+   "textures": "textures/blocks/poti/war_soil"
+  },
+  "poti_crimson_crystal_cluster": {
+   "textures": "textures/blocks/poti/crimson_crystal_cluster"
+  },
+  "poti_frost_crystal_cluster": {
+   "textures": "textures/blocks/poti/frost_crystal_cluster"
+  },
+  "poti_spirit_crystal_cluster": {
+   "textures": "textures/blocks/poti/spirit_crystal_cluster"
+  },
+  "poti_void_crystal_cluster": {
+   "textures": "textures/blocks/poti/void_crystal_cluster"
+  },
+  "poti_broken_blade": {
+   "textures": "textures/blocks/poti/broken_blade"
+  },
+  "poti_rune_pillar_0": {
+   "textures": "textures/blocks/poti/rune_pillar_0"
+  },
+  "poti_rune_pillar_1": {
+   "textures": "textures/blocks/poti/rune_pillar_1"
+  },
+  "poti_rune_pillar_2": {
+   "textures": "textures/blocks/poti/rune_pillar_2"
+  },
+  "poti_rune_pillar_3": {
+   "textures": "textures/blocks/poti/rune_pillar_3"
+  },
+  "poti_rune_pillar_4": {
+   "textures": "textures/blocks/poti/rune_pillar_4"
+  },
+  "poti_rune_pillar_5": {
+   "textures": "textures/blocks/poti/rune_pillar_5"
+  },
+  "poti_rune_pillar_off": {
+   "textures": "textures/blocks/poti/rune_pillar_off"
+  },
+  "poti_rune_pillar_top": {
+   "textures": "textures/blocks/poti/rune_pillar_top"
+  },
+  "poti_herb_spirit_grass_0": {
+   "textures": "textures/blocks/poti/herb_spirit_grass_0"
+  },
+  "poti_herb_spirit_grass_1": {
+   "textures": "textures/blocks/poti/herb_spirit_grass_1"
+  },
+  "poti_herb_spirit_grass_2": {
+   "textures": "textures/blocks/poti/herb_spirit_grass_2"
+  },
+  "poti_herb_jade_ginseng_0": {
+   "textures": "textures/blocks/poti/herb_jade_ginseng_0"
+  },
+  "poti_herb_jade_ginseng_1": {
+   "textures": "textures/blocks/poti/herb_jade_ginseng_1"
+  },
+  "poti_herb_jade_ginseng_2": {
+   "textures": "textures/blocks/poti/herb_jade_ginseng_2"
+  },
+  "poti_herb_cloud_mushroom_0": {
+   "textures": "textures/blocks/poti/herb_cloud_mushroom_0"
+  },
+  "poti_herb_cloud_mushroom_1": {
+   "textures": "textures/blocks/poti/herb_cloud_mushroom_1"
+  },
+  "poti_herb_cloud_mushroom_2": {
+   "textures": "textures/blocks/poti/herb_cloud_mushroom_2"
+  },
+  "poti_herb_moonflower_0": {
+   "textures": "textures/blocks/poti/herb_moonflower_0"
+  },
+  "poti_herb_moonflower_1": {
+   "textures": "textures/blocks/poti/herb_moonflower_1"
+  },
+  "poti_herb_moonflower_2": {
+   "textures": "textures/blocks/poti/herb_moonflower_2"
+  },
+  "poti_herb_dragon_fern_0": {
+   "textures": "textures/blocks/poti/herb_dragon_fern_0"
+  },
+  "poti_herb_dragon_fern_1": {
+   "textures": "textures/blocks/poti/herb_dragon_fern_1"
+  },
+  "poti_herb_dragon_fern_2": {
+   "textures": "textures/blocks/poti/herb_dragon_fern_2"
+  },
+  "poti_herb_ember_blossom_0": {
+   "textures": "textures/blocks/poti/herb_ember_blossom_0"
+  },
+  "poti_herb_ember_blossom_1": {
+   "textures": "textures/blocks/poti/herb_ember_blossom_1"
+  },
+  "poti_herb_ember_blossom_2": {
+   "textures": "textures/blocks/poti/herb_ember_blossom_2"
+  },
+  "poti_herb_frost_petal_0": {
+   "textures": "textures/blocks/poti/herb_frost_petal_0"
+  },
+  "poti_herb_frost_petal_1": {
+   "textures": "textures/blocks/poti/herb_frost_petal_1"
+  },
+  "poti_herb_frost_petal_2": {
+   "textures": "textures/blocks/poti/herb_frost_petal_2"
+  },
+  "poti_herb_thunder_root_0": {
+   "textures": "textures/blocks/poti/herb_thunder_root_0"
+  },
+  "poti_herb_thunder_root_1": {
+   "textures": "textures/blocks/poti/herb_thunder_root_1"
+  },
+  "poti_herb_thunder_root_2": {
+   "textures": "textures/blocks/poti/herb_thunder_root_2"
+  },
+  "poti_herb_soul_flower_0": {
+   "textures": "textures/blocks/poti/herb_soul_flower_0"
+  },
+  "poti_herb_soul_flower_1": {
+   "textures": "textures/blocks/poti/herb_soul_flower_1"
+  },
+  "poti_herb_soul_flower_2": {
+   "textures": "textures/blocks/poti/herb_soul_flower_2"
+  },
+  "poti_herb_void_orchid_0": {
+   "textures": "textures/blocks/poti/herb_void_orchid_0"
+  },
+  "poti_herb_void_orchid_1": {
+   "textures": "textures/blocks/poti/herb_void_orchid_1"
+  },
+  "poti_herb_void_orchid_2": {
+   "textures": "textures/blocks/poti/herb_void_orchid_2"
+  },
+  "poti_herb_golden_lotus_0": {
+   "textures": "textures/blocks/poti/herb_golden_lotus_0"
+  },
+  "poti_herb_golden_lotus_1": {
+   "textures": "textures/blocks/poti/herb_golden_lotus_1"
+  },
+  "poti_herb_golden_lotus_2": {
+   "textures": "textures/blocks/poti/herb_golden_lotus_2"
+  },
+  "poti_herb_immortal_peony_0": {
+   "textures": "textures/blocks/poti/herb_immortal_peony_0"
+  },
+  "poti_herb_immortal_peony_1": {
+   "textures": "textures/blocks/poti/herb_immortal_peony_1"
+  },
+  "poti_herb_immortal_peony_2": {
+   "textures": "textures/blocks/poti/herb_immortal_peony_2"
+  },
+  "poti_block_alchemy_furnace": {
+   "textures": "textures/blocks/poti/block_alchemy_furnace"
+  },
+  "poti_block_refining_anvil": {
+   "textures": "textures/blocks/poti/block_refining_anvil"
+  },
+  "poti_block_root_monolith": {
+   "textures": "textures/blocks/poti/block_root_monolith"
+  },
+  "poti_block_meditation_cushion": {
+   "textures": "textures/blocks/poti/block_meditation_cushion"
+  },
+  "poti_block_formation_core": {
+   "textures": "textures/blocks/poti/block_formation_core"
+  },
+  "poti_block_formation_flag": {
+   "textures": "textures/blocks/poti/block_formation_flag"
+  },
+  "poti_block_paper_lantern": {
+   "textures": "textures/blocks/poti/block_paper_lantern"
+  },
+  "poti_block_stone_lion": {
+   "textures": "textures/blocks/poti/block_stone_lion"
+  },
+  "poti_block_incense_burner": {
+   "textures": "textures/blocks/poti/block_incense_burner"
+  },
+  "poti_block_inheritance_altar": {
+   "textures": "textures/blocks/poti/block_inheritance_altar"
+  },
+  "poti_block_challenge_gong": {
+   "textures": "textures/blocks/poti/block_challenge_gong"
+  },
+  "poti_block_realm_gate": {
+   "textures": "textures/blocks/poti/block_realm_gate"
+  },
+  "poti_block_jade_coffer": {
+   "textures": "textures/blocks/poti/block_jade_coffer"
+  },
+  "poti_block_sect_banner": {
+   "textures": "textures/blocks/poti/block_sect_banner"
+  },
+  "poti_block_scroll_shelf": {
+   "textures": "textures/blocks/poti/block_scroll_shelf"
+  }
+ }
+}

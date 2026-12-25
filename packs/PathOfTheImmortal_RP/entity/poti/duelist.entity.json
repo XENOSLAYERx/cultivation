@@ -1,0 +1,104 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:duelist",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "s0": "textures/entity/poti/npc_elder_m",
+    "s1": "textures/entity/poti/npc_elder_f",
+    "s2": "textures/entity/poti/npc_scholar_f",
+    "s3": "textures/entity/poti/npc_scholar_m",
+    "s4": "textures/entity/poti/npc_smith",
+    "s5": "textures/entity/poti/npc_merchant",
+    "s6": "textures/entity/poti/npc_child",
+    "s7": "textures/entity/poti/npc_drunk",
+    "s8": "textures/entity/poti/npc_azure_master",
+    "s9": "textures/entity/poti/npc_azure_elder",
+    "s10": "textures/entity/poti/npc_azure_disciple",
+    "s11": "textures/entity/poti/npc_azure_disciple_f",
+    "s12": "textures/entity/poti/npc_azure_rival",
+    "s13": "textures/entity/poti/npc_verdant_master",
+    "s14": "textures/entity/poti/npc_verdant_elder",
+    "s15": "textures/entity/poti/npc_verdant_disciple",
+    "s16": "textures/entity/poti/npc_verdant_disciple_f",
+    "s17": "textures/entity/poti/npc_hunter_f",
+    "s18": "textures/entity/poti/npc_crimson_master",
+    "s19": "textures/entity/poti/npc_crimson_elder",
+    "s20": "textures/entity/poti/npc_crimson_disciple",
+    "s21": "textures/entity/poti/npc_crimson_disciple_f",
+    "s22": "textures/entity/poti/npc_frost_master",
+    "s23": "textures/entity/poti/npc_frost_elder",
+    "s24": "textures/entity/poti/npc_frost_disciple",
+    "s25": "textures/entity/poti/npc_frost_disciple_f",
+    "s26": "textures/entity/poti/npc_umbral_master",
+    "s27": "textures/entity/poti/npc_umbral_elder",
+    "s28": "textures/entity/poti/npc_umbral_disciple",
+    "s29": "textures/entity/poti/npc_umbral_disciple_f",
+    "s30": "textures/entity/poti/npc_hermit",
+    "s31": "textures/entity/poti/npc_peddler",
+    "s32": "textures/entity/poti/npc_immortal_hermit",
+    "s33": "textures/entity/poti/npc_fisher"
+   },
+   "geometry": {
+    "s0": "geometry.poti.npc_elder_m",
+    "s1": "geometry.poti.npc_elder_f",
+    "s2": "geometry.poti.npc_scholar_f",
+    "s3": "geometry.poti.npc_scholar_m",
+    "s4": "geometry.poti.npc_smith",
+    "s5": "geometry.poti.npc_merchant",
+    "s6": "geometry.poti.npc_child",
+    "s7": "geometry.poti.npc_drunk",
+    "s8": "geometry.poti.npc_azure_master",
+    "s9": "geometry.poti.npc_azure_elder",
+    "s10": "geometry.poti.npc_azure_disciple",
+    "s11": "geometry.poti.npc_azure_disciple_f",
+    "s12": "geometry.poti.npc_azure_rival",
+    "s13": "geometry.poti.npc_verdant_master",
+    "s14": "geometry.poti.npc_verdant_elder",
+    "s15": "geometry.poti.npc_verdant_disciple",
+    "s16": "geometry.poti.npc_verdant_disciple_f",
+    "s17": "geometry.poti.npc_hunter_f",
+    "s18": "geometry.poti.npc_crimson_master",
+    "s19": "geometry.poti.npc_crimson_elder",
+    "s20": "geometry.poti.npc_crimson_disciple",
+    "s21": "geometry.poti.npc_crimson_disciple_f",
+    "s22": "geometry.poti.npc_frost_master",
+    "s23": "geometry.poti.npc_frost_elder",
+    "s24": "geometry.poti.npc_frost_disciple",
+    "s25": "geometry.poti.npc_frost_disciple_f",
+    "s26": "geometry.poti.npc_umbral_master",
+    "s27": "geometry.poti.npc_umbral_elder",
+    "s28": "geometry.poti.npc_umbral_disciple",
+    "s29": "geometry.poti.npc_umbral_disciple_f",
+    "s30": "geometry.poti.npc_hermit",
+    "s31": "geometry.poti.npc_peddler",
+    "s32": "geometry.poti.npc_immortal_hermit",
+    "s33": "geometry.poti.npc_fisher"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     "armed",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "idle": "animation.poti.human.idle",
+    "walk": "animation.poti.human.walk",
+    "attack": "animation.poti.human.attack",
+    "armed": "animation.poti.human.armed",
+    "look": "animation.common.look_at_target"
+   },
+   "render_controllers": [
+    "controller.render.poti.npc"
+   ]
+  }
+ }
+}

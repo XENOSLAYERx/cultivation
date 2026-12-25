@@ -1,0 +1,108 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.poti.fx_bolt",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 20,
+    "visible_bounds_height": 20,
+    "visible_bounds_offset": [
+     0,
+     9.75,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "root",
+     "pivot": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "parent": "root",
+     "cubes": [
+      {
+       "origin": [
+        -10,
+        0,
+        0
+       ],
+       "size": [
+        20,
+        112,
+        0
+       ],
+       "uv": {
+        "north": {
+         "uv": [
+          0.0,
+          0.0
+         ],
+         "uv_size": [
+          20.0,
+          112.0
+         ]
+        },
+        "south": {
+         "uv": [
+          20.0,
+          0.0
+         ],
+         "uv_size": [
+          20.0,
+          112.0
+         ]
+        }
+       }
+      },
+      {
+       "origin": [
+        0,
+        0,
+        -10
+       ],
+       "size": [
+        0,
+        112,
+        20
+       ],
+       "uv": {
+        "east": {
+         "uv": [
+          40.0,
+          0.0
+         ],
+         "uv_size": [
+          20.0,
+          112.0
+         ]
+        },
+        "west": {
+         "uv": [
+          60.0,
+          0.0
+         ],
+         "uv_size": [
+          20.0,
+          112.0
+         ]
+        }
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:roof_azure_stairs"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "R  ",
+   "RR ",
+   "RRR"
+  ],
+  "key": {
+   "R": {
+    "item": "poti:roof_azure"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:roof_azure"
+   }
+  ],
+  "result": {
+   "item": "poti:roof_azure_stairs",
+   "count": 8
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "poti:fog_beast_forest"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 0.35,
+    "fog_end": 0.92,
+    "fog_color": "#b7dcc0",
+    "render_distance_type": "render"
+   },
+   "weather": {
+    "fog_start": 0.175,
+    "fog_end": 0.7360000000000001,
+    "fog_color": "#b7dcc0",
+    "render_distance_type": "render"
+   },
+   "water": {
+    "fog_start": 0.0,
+    "fog_end": 40.0,
+    "fog_color": "#3f9f7a",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

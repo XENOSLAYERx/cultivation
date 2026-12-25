@@ -1,0 +1,14 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_furnace": {
+  "description": {
+   "identifier": "poti:spirit_iron_smelt"
+  },
+  "tags": [
+   "furnace",
+   "blast_furnace"
+  ],
+  "input": "poti:spirit_iron_ore",
+  "output": "poti:spirit_iron"
+ }
+}

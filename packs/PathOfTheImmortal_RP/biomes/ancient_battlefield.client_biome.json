@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "poti:ancient_battlefield"
+  },
+  "components": {
+   "minecraft:sky_color": {
+    "sky_color": "#6f6a78"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "poti:fog_ancient_battlefield"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#4a4450"
+   },
+   "minecraft:grass_appearance": {
+    "color": "#6a6a4a"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#5a5a40"
+   }
+  }
+ }
+}

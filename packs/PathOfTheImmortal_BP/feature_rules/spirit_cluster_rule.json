@@ -1,0 +1,41 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:feature_rules": {
+  "description": {
+   "identifier": "poti:spirit_cluster_rule",
+   "places_feature": "poti:spirit_cluster_feature"
+  },
+  "conditions": {
+   "placement_pass": "surface_pass",
+   "minecraft:biome_filter": [
+    {
+     "test": "has_biome_tag",
+     "operator": "==",
+     "value": "poti_azure"
+    }
+   ]
+  },
+  "distribution": {
+   "iterations": 1,
+   "scatter_chance": {
+    "numerator": 1,
+    "denominator": 5
+   },
+   "x": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   },
+   "y": "q.heightmap(v.worldx, v.worldz)",
+   "z": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   }
+  }
+ }
+}

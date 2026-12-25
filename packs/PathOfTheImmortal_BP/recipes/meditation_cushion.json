@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:meditation_cushion"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "WWW",
+   "SSS"
+  ],
+  "key": {
+   "W": {
+    "tag": "minecraft:wool"
+   },
+   "S": {
+    "item": "poti:spirit_grass"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_grass"
+   }
+  ],
+  "result": {
+   "item": "poti:meditation_cushion",
+   "count": 1
+  }
+ }
+}

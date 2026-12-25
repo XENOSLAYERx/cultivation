@@ -1,0 +1,74 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:incense_burner",
+   "menu_category": {
+    "category": "construction"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "geometry.poti.block_incense_burner",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_block_incense_burner",
+     "render_method": "alpha_test"
+    }
+   },
+   "minecraft:selection_box": {
+    "origin": [
+     -5,
+     0,
+     -5
+    ],
+    "size": [
+     10,
+     12,
+     10
+    ]
+   },
+   "minecraft:collision_box": {
+    "origin": [
+     -5,
+     0,
+     -5
+    ],
+    "size": [
+     10,
+     12,
+     10
+    ]
+   },
+   "minecraft:light_dampening": 0,
+   "minecraft:light_emission": 4,
+   "minecraft:map_color": "#c89a3a",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 3.84,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 0.8
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:tick": {
+    "interval_range": [
+     60,
+     90
+    ],
+    "looping": true
+   },
+   "poti:use": {},
+   "poti:burner": {},
+   "minecraft:display_name": "tile.poti:incense_burner.name"
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:cloud_wolf",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/wolf",
+    "radiant": "textures/entity/poti/wolf_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.wolf"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.wolf.walk",
+    "idle": "animation.poti.wolf.idle",
+    "attack": "animation.poti.wolf.attack",
+    "pounce": "animation.poti.wolf.pounce",
+    "howl": "animation.poti.wolf.howl",
+    "rear": "animation.poti.wolf.rear",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_cloud_wolf",
+    "texture_index": 0
+   }
+  }
+ }
+}

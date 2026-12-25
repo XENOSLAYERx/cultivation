@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:roof_dark_stairs"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "R  ",
+   "RR ",
+   "RRR"
+  ],
+  "key": {
+   "R": {
+    "item": "poti:roof_dark"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:roof_dark"
+   }
+  ],
+  "result": {
+   "item": "poti:roof_dark_stairs",
+   "count": 8
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:abyss_turf",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "up": {
+     "texture": "poti_abyss_turf",
+     "render_method": "opaque"
+    },
+    "down": {
+     "texture": "poti_abyss_stone",
+     "render_method": "opaque"
+    },
+    "*": {
+     "texture": "poti_abyss_turf_side",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#4a2a78",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.92,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_shovel')"
+      },
+      "destroy_speed": 0.4
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 1
+   },
+   "minecraft:tags": [
+    "minecraft:is_shovel_item_destructible",
+    "poti:soil",
+    "dirt"
+   ],
+   "minecraft:display_name": "tile.poti:abyss_turf.name"
+  }
+ }
+}

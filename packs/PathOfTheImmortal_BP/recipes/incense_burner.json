@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:incense_burner"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "G G",
+   "GSG",
+   " G "
+  ],
+  "key": {
+   "G": {
+    "item": "minecraft:copper_ingot"
+   },
+   "S": {
+    "item": "poti:spirit_grass"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:spirit_grass"
+   }
+  ],
+  "result": {
+   "item": "poti:incense_burner",
+   "count": 1
+  }
+ }
+}

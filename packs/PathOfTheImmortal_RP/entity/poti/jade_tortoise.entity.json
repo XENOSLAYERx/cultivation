@@ -1,0 +1,48 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:jade_tortoise",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/tortoise",
+    "radiant": "textures/entity/poti/tortoise_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.tortoise"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "hide": "q.property('poti:state') == 1"
+     },
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     }
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.tortoise.walk",
+    "idle": "animation.poti.tortoise.idle",
+    "attack": "animation.poti.tortoise.attack",
+    "pounce": "animation.poti.tortoise.pounce",
+    "howl": "animation.poti.tortoise.howl",
+    "rear": "animation.poti.tortoise.rear",
+    "hide": "animation.poti.tortoise.hide",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_jade_tortoise",
+    "texture_index": 0
+   }
+  }
+ }
+}

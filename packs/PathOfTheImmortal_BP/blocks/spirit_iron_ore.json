@@ -1,0 +1,40 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:block": {
+  "description": {
+   "identifier": "poti:spirit_iron_ore",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "poti_spirit_iron_ore",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:map_color": "#b8c4cc",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 6.24,
+    "item_specific_speeds": [
+     {
+      "item": {
+       "tags": "q.any_tag('minecraft:is_pickaxe')"
+      },
+      "destroy_speed": 1.3
+     }
+    ]
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "minecraft:loot": "loot_tables/poti/blocks/spirit_iron_ore.json",
+   "minecraft:display_name": "tile.poti:spirit_iron_ore.name"
+  }
+ }
+}

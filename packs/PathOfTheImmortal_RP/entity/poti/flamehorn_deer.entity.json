@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:flamehorn_deer",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/deer",
+    "radiant": "textures/entity/poti/deer_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.deer"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.deer.walk",
+    "idle": "animation.poti.deer.idle",
+    "attack": "animation.poti.deer.attack",
+    "pounce": "animation.poti.deer.pounce",
+    "howl": "animation.poti.deer.howl",
+    "rear": "animation.poti.deer.rear",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_flamehorn_deer",
+    "texture_index": 0
+   }
+  }
+ }
+}

@@ -1,0 +1,213 @@
+{
+ "format_version": "1.1.0",
+ "poti:spirit_stone_ore": {
+  "sound": "stone"
+ },
+ "poti:spirit_iron_ore": {
+  "sound": "stone"
+ },
+ "poti:azure_jade_ore": {
+  "sound": "stone"
+ },
+ "poti:star_metal_ore": {
+  "sound": "stone"
+ },
+ "poti:void_crystal_ore": {
+  "sound": "stone"
+ },
+ "poti:immortal_jade_ore": {
+  "sound": "stone"
+ },
+ "poti:jade_bricks": {
+  "sound": "stone"
+ },
+ "poti:jade_tiles": {
+  "sound": "stone"
+ },
+ "poti:azure_bricks": {
+  "sound": "stone"
+ },
+ "poti:abyss_stone": {
+  "sound": "stone"
+ },
+ "poti:heaven_marble": {
+  "sound": "stone"
+ },
+ "poti:heaven_tiles": {
+  "sound": "stone"
+ },
+ "poti:immortal_jade_block": {
+  "sound": "stone"
+ },
+ "poti:vermilion_planks": {
+  "sound": "wood"
+ },
+ "poti:vermilion_pillar": {
+  "sound": "wood"
+ },
+ "poti:jade_pillar": {
+  "sound": "stone"
+ },
+ "poti:roof_azure": {
+  "sound": "stone"
+ },
+ "poti:roof_azure_stairs": {
+  "sound": "stone"
+ },
+ "poti:roof_azure_slab": {
+  "sound": "stone"
+ },
+ "poti:roof_gold": {
+  "sound": "stone"
+ },
+ "poti:roof_gold_stairs": {
+  "sound": "stone"
+ },
+ "poti:roof_gold_slab": {
+  "sound": "stone"
+ },
+ "poti:roof_dark": {
+  "sound": "stone"
+ },
+ "poti:roof_dark_stairs": {
+  "sound": "stone"
+ },
+ "poti:roof_dark_slab": {
+  "sound": "stone"
+ },
+ "poti:lattice": {
+  "sound": "wood"
+ },
+ "poti:cloud_block": {
+  "sound": "cloth"
+ },
+ "poti:abyss_turf": {
+  "sound": "nylium"
+ },
+ "poti:immortal_turf": {
+  "sound": "grass"
+ },
+ "poti:blood_sand": {
+  "sound": "sand"
+ },
+ "poti:war_soil": {
+  "sound": "gravel"
+ },
+ "poti:spirit_soil": {
+  "sound": "gravel"
+ },
+ "poti:spirit_vein": {
+  "sound": "stone"
+ },
+ "poti:spirit_log": {
+  "sound": "wood"
+ },
+ "poti:blossom_leaves": {
+  "sound": "grass"
+ },
+ "poti:ginkgo_leaves": {
+  "sound": "grass"
+ },
+ "poti:jade_leaves": {
+  "sound": "grass"
+ },
+ "poti:crimson_crystal_cluster": {
+  "sound": "amethyst_cluster"
+ },
+ "poti:frost_crystal_cluster": {
+  "sound": "amethyst_cluster"
+ },
+ "poti:spirit_crystal_cluster": {
+  "sound": "amethyst_cluster"
+ },
+ "poti:void_crystal_cluster": {
+  "sound": "amethyst_cluster"
+ },
+ "poti:broken_blade": {
+  "sound": "metal"
+ },
+ "poti:rune_pillar": {
+  "sound": "stone"
+ },
+ "poti:alchemy_furnace": {
+  "sound": "metal"
+ },
+ "poti:refining_anvil": {
+  "sound": "anvil"
+ },
+ "poti:root_monolith": {
+  "sound": "stone"
+ },
+ "poti:meditation_cushion": {
+  "sound": "cloth"
+ },
+ "poti:formation_core": {
+  "sound": "stone"
+ },
+ "poti:formation_flag": {
+  "sound": "wood"
+ },
+ "poti:paper_lantern": {
+  "sound": "cloth"
+ },
+ "poti:stone_lion": {
+  "sound": "stone"
+ },
+ "poti:incense_burner": {
+  "sound": "metal"
+ },
+ "poti:inheritance_altar": {
+  "sound": "stone"
+ },
+ "poti:challenge_gong": {
+  "sound": "metal"
+ },
+ "poti:realm_gate": {
+  "sound": "stone"
+ },
+ "poti:jade_coffer": {
+  "sound": "wood"
+ },
+ "poti:sect_banner": {
+  "sound": "wood"
+ },
+ "poti:scroll_shelf": {
+  "sound": "wood"
+ },
+ "poti:herb_spirit_grass": {
+  "sound": "grass"
+ },
+ "poti:herb_jade_ginseng": {
+  "sound": "grass"
+ },
+ "poti:herb_cloud_mushroom": {
+  "sound": "grass"
+ },
+ "poti:herb_moonflower": {
+  "sound": "grass"
+ },
+ "poti:herb_dragon_fern": {
+  "sound": "grass"
+ },
+ "poti:herb_ember_blossom": {
+  "sound": "grass"
+ },
+ "poti:herb_frost_petal": {
+  "sound": "grass"
+ },
+ "poti:herb_thunder_root": {
+  "sound": "grass"
+ },
+ "poti:herb_soul_flower": {
+  "sound": "grass"
+ },
+ "poti:herb_void_orchid": {
+  "sound": "grass"
+ },
+ "poti:herb_golden_lotus": {
+  "sound": "grass"
+ },
+ "poti:herb_immortal_peony": {
+  "sound": "grass"
+ }
+}

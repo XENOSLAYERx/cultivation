@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:heavenly_magistrate",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/magistrate"
+   },
+   "geometry": {
+    "default": "geometry.poti.magistrate"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     "armed",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "idle": "animation.poti.human.idle",
+    "walk": "animation.poti.human.walk",
+    "attack": "animation.poti.human.attack",
+    "armed": "animation.poti.human.armed",
+    "look": "animation.common.look_at_target"
+   },
+   "render_controllers": [
+    "controller.render.poti.boss"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_heavenly_magistrate",
+    "texture_index": 0
+   }
+  }
+ }
+}

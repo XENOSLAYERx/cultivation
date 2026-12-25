@@ -1,0 +1,27 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:manual_saint",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_manual_saint"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:manual_saint.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:interact_button": "Study",
+   "minecraft:cooldown": {
+    "category": "poti_use",
+    "duration": 0.5
+   }
+  }
+ }
+}

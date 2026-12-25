@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:abyssal_maw",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/maw"
+   },
+   "geometry": {
+    "default": "geometry.poti.maw"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     }
+    ]
+   },
+   "animations": {
+    "idle": "animation.poti.maw.idle",
+    "walk": "animation.poti.maw.walk",
+    "attack": "animation.poti.maw.attack",
+    "roar": "animation.poti.maw.roar",
+    "slam": "animation.poti.maw.slam",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.boss"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_abyssal_maw",
+    "texture_index": 0
+   }
+  }
+ }
+}

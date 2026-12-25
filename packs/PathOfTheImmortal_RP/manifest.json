@@ -1,0 +1,36 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "§bPath of the Immortal §7[RP]",
+  "description": "Awaken a spiritual root, cultivate through fourteen realms, join a sect, bind spirit beasts and hold up the sky.",
+  "uuid": "e2942966-a22a-5c96-b9ac-dc72d5bb0890",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   50
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "4c0bbed4-854e-5535-adca-3a5788f8ab13",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Path of the Immortal"
+  ],
+  "license": "MIT",
+  "product_type": "addon"
+ }
+}

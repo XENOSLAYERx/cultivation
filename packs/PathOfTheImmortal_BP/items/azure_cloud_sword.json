@@ -1,0 +1,35 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:azure_cloud_sword",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_azure_cloud_sword"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:azure_cloud_sword.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:damage": 7,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:tags": {
+    "tags": [
+     "minecraft:is_sword",
+     "poti:weapon"
+    ]
+   },
+   "minecraft:swing_duration": {
+    "value": 0.32
+   },
+   "minecraft:interact_button": false
+  }
+ }
+}

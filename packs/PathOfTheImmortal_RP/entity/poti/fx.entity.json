@@ -1,0 +1,73 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:fx",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "k0": "textures/entity/poti/fx_ring",
+    "k1": "textures/entity/poti/fx_sword",
+    "k2": "textures/entity/poti/fx_palm",
+    "k3": "textures/entity/poti/fx_bell",
+    "k4": "textures/entity/poti/fx_lotus",
+    "k5": "textures/entity/poti/fx_mountain",
+    "k6": "textures/entity/poti/fx_spear",
+    "k7": "textures/entity/poti/fx_crescent",
+    "k8": "textures/entity/poti/fx_pillar",
+    "k9": "textures/entity/poti/fx_star",
+    "k10": "textures/entity/poti/fx_mirror",
+    "k11": "textures/entity/poti/fx_talisman",
+    "k12": "textures/entity/poti/fx_bolt",
+    "k13": "textures/entity/poti/fx_claw",
+    "k14": "textures/entity/poti/fx_bird",
+    "k15": "textures/entity/poti/fx_orb",
+    "k16": "textures/entity/poti/fx_halo",
+    "k17": "textures/entity/poti/fx_tombsword",
+    "k18": "textures/entity/poti/fx_crystal",
+    "k19": "textures/entity/poti/fx_banner",
+    "k20": "textures/entity/poti/fx_seat",
+    "k21": "textures/entity/poti/fx_fist"
+   },
+   "geometry": {
+    "k0": "geometry.poti.fx_ring",
+    "k1": "geometry.poti.fx_sword",
+    "k2": "geometry.poti.fx_palm",
+    "k3": "geometry.poti.fx_bell",
+    "k4": "geometry.poti.fx_lotus",
+    "k5": "geometry.poti.fx_mountain",
+    "k6": "geometry.poti.fx_spear",
+    "k7": "geometry.poti.fx_crescent",
+    "k8": "geometry.poti.fx_pillar",
+    "k9": "geometry.poti.fx_star",
+    "k10": "geometry.poti.fx_mirror",
+    "k11": "geometry.poti.fx_talisman",
+    "k12": "geometry.poti.fx_bolt",
+    "k13": "geometry.poti.fx_claw",
+    "k14": "geometry.poti.fx_bird",
+    "k15": "geometry.poti.fx_orb",
+    "k16": "geometry.poti.fx_halo",
+    "k17": "geometry.poti.fx_tombsword",
+    "k18": "geometry.poti.fx_crystal",
+    "k19": "geometry.poti.fx_banner",
+    "k20": "geometry.poti.fx_seat",
+    "k21": "geometry.poti.fx_fist"
+   },
+   "scripts": {
+    "animate": [
+     "base"
+    ],
+    "pre_animation": [
+     "variable.fade = math.clamp((q.property('poti:life') - q.life_time) * 4.0, 0.0, 1.0) * math.clamp(q.life_time * 8.0, 0.0, 1.0);"
+    ]
+   },
+   "animations": {
+    "base": "animation.poti.fx.base"
+   },
+   "render_controllers": [
+    "controller.render.poti.fx"
+   ]
+  }
+ }
+}

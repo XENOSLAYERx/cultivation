@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:shadow_panther",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/panther",
+    "radiant": "textures/entity/poti/panther_radiant"
+   },
+   "geometry": {
+    "default": "geometry.poti.panther"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.panther.walk",
+    "idle": "animation.poti.panther.idle",
+    "attack": "animation.poti.panther.attack",
+    "pounce": "animation.poti.panther.pounce",
+    "howl": "animation.poti.panther.howl",
+    "rear": "animation.poti.panther.rear",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.beast"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_shadow_panther",
+    "texture_index": 0
+   }
+  }
+ }
+}

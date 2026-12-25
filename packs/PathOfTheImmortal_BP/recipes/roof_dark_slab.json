@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:roof_dark_slab"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "RRR"
+  ],
+  "key": {
+   "R": {
+    "item": "poti:roof_dark"
+   }
+  },
+  "unlock": [
+   {
+    "item": "poti:roof_dark"
+   }
+  ],
+  "result": {
+   "item": "poti:roof_dark_slab",
+   "count": 6
+  }
+ }
+}

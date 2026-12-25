@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:single_block_feature": {
+  "description": {
+   "identifier": "poti:broken_blades_feature"
+  },
+  "places_block": "poti:broken_blade",
+  "enforce_survivability_rules": false,
+  "enforce_placement_rules": false,
+  "may_attach_to": {
+   "bottom": [
+    {
+     "name": "poti:war_soil"
+    },
+    {
+     "name": "minecraft:grass_block"
+    },
+    {
+     "name": "minecraft:dirt"
+    }
+   ]
+  },
+  "may_replace": [
+   "minecraft:air",
+   "minecraft:short_grass",
+   "minecraft:fern",
+   "minecraft:snow_layer"
+  ]
+ }
+}

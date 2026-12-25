@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "poti:azure_mountains"
+  },
+  "components": {
+   "minecraft:sky_color": {
+    "sky_color": "#7fc4f2"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "poti:fog_azure_mountains"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#3fa7d6"
+   },
+   "minecraft:grass_appearance": {
+    "color": "#7ccf9a"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#6cc48a"
+   }
+  }
+ }
+}

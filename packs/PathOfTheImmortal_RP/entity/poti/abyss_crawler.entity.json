@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:abyss_crawler",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/crawler"
+   },
+   "geometry": {
+    "default": "geometry.poti.crawler"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "walk": "animation.poti.crawler.walk",
+    "idle": "animation.poti.crawler.idle",
+    "attack": "animation.poti.crawler.attack",
+    "leap": "animation.poti.crawler.leap",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.simple"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_abyss_crawler",
+    "texture_index": 0
+   }
+  }
+ }
+}

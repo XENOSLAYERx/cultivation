@@ -1,0 +1,73 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "poti:leaf_swirl",
+   "basic_render_parameters": {
+    "material": "particles_blend",
+    "texture": "textures/particle/poti_atlas"
+   }
+  },
+  "components": {
+   "minecraft:emitter_rate_instant": {
+    "num_particles": "math.max(1,math.round(12*variable.q))"
+   },
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 1
+   },
+   "minecraft:emitter_initialization": {
+    "creation_expression": "variable.q=variable.q??1;variable.size=variable.size??1;variable.radius=variable.radius??1;variable.time=variable.time??1;"
+   },
+   "minecraft:emitter_shape_custom": {
+    "offset": [
+     "math.cos(variable.particle_random_1*360)*variable.radius",
+     "variable.particle_random_2*2.4",
+     "math.sin(variable.particle_random_1*360)*variable.radius"
+    ],
+    "direction": [
+     "-math.sin(variable.particle_random_1*360)",
+     0.35,
+     "math.cos(variable.particle_random_1*360)"
+    ]
+   },
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": "math.random(0.8,1.5)"
+   },
+   "minecraft:particle_initial_speed": "math.random(4,7)",
+   "minecraft:particle_motion_dynamic": {
+    "linear_drag_coefficient": 1.2
+   },
+   "minecraft:particle_initial_spin": {
+    "rotation": "math.random(0,360)",
+    "rotation_rate": 300
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "(math.random(0.07,0.12))*variable.size",
+     "(math.random(0.07,0.12))*variable.size"
+    ],
+    "facing_camera_mode": "rotate_xyz",
+    "uv": {
+     "texture_width": 256,
+     "texture_height": 256,
+     "uv": [
+      192,
+      0
+     ],
+     "uv_size": [
+      32,
+      32
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": [
+     "variable.color.r",
+     "variable.color.g",
+     "variable.color.b",
+     "math.min(1,variable.particle_age*6)*(1-variable.particle_age/variable.particle_lifetime)"
+    ]
+   }
+  }
+ }
+}

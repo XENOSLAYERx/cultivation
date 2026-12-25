@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:contract_talisman"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:blank_talisman"
+   },
+   {
+    "item": "poti:beast_core_minor"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:blank_talisman"
+   }
+  ],
+  "result": {
+   "item": "poti:contract_talisman",
+   "count": 1
+  }
+ }
+}

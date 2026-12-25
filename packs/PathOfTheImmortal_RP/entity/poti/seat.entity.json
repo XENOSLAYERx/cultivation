@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:seat",
+   "materials": {
+    "default": "entity_alphablend"
+   },
+   "textures": {
+    "default": "textures/entity/poti/fx_seat"
+   },
+   "geometry": {
+    "default": "geometry.poti.fx_seat"
+   },
+   "scripts": {
+    "animate": [
+     "base"
+    ]
+   },
+   "animations": {
+    "base": "animation.poti.seat.base"
+   },
+   "render_controllers": [
+    "controller.render.poti.seat"
+   ]
+  }
+ }
+}

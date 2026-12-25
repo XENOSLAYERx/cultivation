@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shaped": {
+  "description": {
+   "identifier": "poti:roof_gold"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "pattern": [
+   "BBB",
+   "BDB",
+   "BBB"
+  ],
+  "key": {
+   "B": {
+    "item": "minecraft:brick"
+   },
+   "D": {
+    "item": "minecraft:yellow_dye"
+   }
+  },
+  "unlock": [
+   {
+    "item": "minecraft:brick"
+   }
+  ],
+  "result": {
+   "item": "poti:roof_gold",
+   "count": 8
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:sky_spear",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_sky_spear"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:sky_spear.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:hand_equipped": true,
+   "minecraft:damage": 11,
+   "minecraft:can_destroy_in_creative": false,
+   "minecraft:tags": {
+    "tags": [
+     "poti:spear",
+     "poti:weapon"
+    ]
+   },
+   "minecraft:swing_duration": {
+    "value": 0.42
+   },
+   "minecraft:interact_button": false,
+   "minecraft:glint": true,
+   "minecraft:fire_resistant": {
+    "value": true
+   },
+   "minecraft:should_despawn": false
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "format_version": "1.10.0",
+ "particle_effect": {
+  "description": {
+   "identifier": "poti:feather",
+   "basic_render_parameters": {
+    "material": "particles_blend",
+    "texture": "textures/particle/poti_atlas"
+   }
+  },
+  "components": {
+   "minecraft:emitter_rate_instant": {
+    "num_particles": "math.max(1,math.round(6*variable.q))"
+   },
+   "minecraft:emitter_lifetime_once": {
+    "active_time": 1
+   },
+   "minecraft:emitter_initialization": {
+    "creation_expression": "variable.q=variable.q??1;variable.size=variable.size??1;variable.radius=variable.radius??1;variable.time=variable.time??1;"
+   },
+   "minecraft:emitter_shape_sphere": {
+    "radius": "variable.radius",
+    "offset": [
+     0,
+     1.5,
+     0
+    ],
+    "surface_only": false,
+    "direction": "outwards"
+   },
+   "minecraft:particle_lifetime_expression": {
+    "max_lifetime": "math.random(1.4,2.6)"
+   },
+   "minecraft:particle_initial_speed": "math.random(0.4,1.6)",
+   "minecraft:particle_motion_dynamic": {
+    "linear_acceleration": [
+     "math.sin(variable.particle_age*140)*1.6",
+     -1.1,
+     "math.cos(variable.particle_age*120)*1.6"
+    ],
+    "linear_drag_coefficient": 1.7
+   },
+   "minecraft:particle_initial_spin": {
+    "rotation": "math.random(0,360)",
+    "rotation_rate": "math.random(-70,70)"
+   },
+   "minecraft:particle_appearance_billboard": {
+    "size": [
+     "(math.random(0.1,0.16))*variable.size",
+     "(math.random(0.1,0.16))*variable.size"
+    ],
+    "facing_camera_mode": "rotate_xyz",
+    "uv": {
+     "texture_width": 256,
+     "texture_height": 256,
+     "uv": [
+      128,
+      32
+     ],
+     "uv_size": [
+      32,
+      32
+     ]
+    }
+   },
+   "minecraft:particle_appearance_tinting": {
+    "color": [
+     "variable.color.r",
+     "variable.color.g",
+     "variable.color.b",
+     "math.min(1,(variable.particle_lifetime-variable.particle_age)*2)"
+    ]
+   }
+  }
+ }
+}

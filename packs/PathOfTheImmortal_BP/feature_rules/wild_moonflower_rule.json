@@ -1,0 +1,41 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:feature_rules": {
+  "description": {
+   "identifier": "poti:wild_moonflower_rule",
+   "places_feature": "poti:wild_moonflower_feature"
+  },
+  "conditions": {
+   "placement_pass": "surface_pass",
+   "minecraft:biome_filter": [
+    {
+     "test": "has_biome_tag",
+     "operator": "==",
+     "value": "animal"
+    }
+   ]
+  },
+  "distribution": {
+   "iterations": 1,
+   "scatter_chance": {
+    "numerator": 1,
+    "denominator": 9
+   },
+   "x": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   },
+   "y": "q.heightmap(v.worldx, v.worldz)",
+   "z": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   }
+  }
+ }
+}

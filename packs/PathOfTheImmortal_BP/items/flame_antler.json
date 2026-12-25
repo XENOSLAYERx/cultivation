@@ -1,0 +1,22 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:flame_antler",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_flame_antler"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:flame_antler.name"
+   },
+   "minecraft:max_stack_size": 64
+  }
+ }
+}

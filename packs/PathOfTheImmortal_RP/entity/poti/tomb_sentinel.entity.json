@@ -1,0 +1,54 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:tomb_sentinel",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/entity/poti/sentinel"
+   },
+   "geometry": {
+    "default": "geometry.poti.sentinel"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "statue": "q.property('poti:state') == 1"
+     },
+     {
+      "idle": "q.property('poti:state') != 1"
+     },
+     {
+      "walk": "q.property('poti:state') != 1"
+     },
+     {
+      "attack": "v.attack_time > 0"
+     },
+     {
+      "look": "q.property('poti:state') != 1"
+     }
+    ]
+   },
+   "animations": {
+    "idle": "animation.poti.sentinel.idle",
+    "walk": "animation.poti.sentinel.walk",
+    "attack": "animation.poti.sentinel.attack",
+    "slam": "animation.poti.sentinel.slam",
+    "roar": "animation.poti.sentinel.roar",
+    "throw": "animation.poti.sentinel.throw",
+    "statue": "animation.poti.sentinel.statue",
+    "look": "animation.common.look_at_target",
+    "rise": "animation.poti.spawn.rise"
+   },
+   "render_controllers": [
+    "controller.render.poti.simple"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_tomb_sentinel",
+    "texture_index": 0
+   }
+  }
+ }
+}

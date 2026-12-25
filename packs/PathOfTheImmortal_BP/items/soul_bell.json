@@ -1,0 +1,23 @@
+{
+ "format_version": "1.26.50",
+ "minecraft:item": {
+  "description": {
+   "identifier": "poti:soul_bell",
+   "menu_category": {
+    "category": "equipment"
+   }
+  },
+  "components": {
+   "minecraft:icon": {
+    "textures": {
+     "default": "poti_soul_bell"
+    }
+   },
+   "minecraft:display_name": {
+    "value": "item.poti:soul_bell.name"
+   },
+   "minecraft:max_stack_size": 1,
+   "minecraft:interact_button": "Equip"
+  }
+ }
+}

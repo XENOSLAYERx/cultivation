@@ -1,0 +1,42 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "poti:rogue_cultivator",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/poti/rogue"
+   },
+   "geometry": {
+    "default": "geometry.poti.rogue"
+   },
+   "scripts": {
+    "animate": [
+     "idle",
+     "walk",
+     "armed",
+     {
+      "attack": "v.attack_time > 0"
+     },
+     "look"
+    ]
+   },
+   "animations": {
+    "idle": "animation.poti.human.idle",
+    "walk": "animation.poti.human.walk",
+    "attack": "animation.poti.human.attack",
+    "armed": "animation.poti.human.armed",
+    "look": "animation.common.look_at_target"
+   },
+   "render_controllers": [
+    "controller.render.poti.simple"
+   ],
+   "spawn_egg": {
+    "texture": "poti_egg_rogue_cultivator",
+    "texture_index": 0
+   }
+  }
+ }
+}

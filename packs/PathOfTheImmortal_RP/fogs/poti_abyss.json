@@ -1,0 +1,28 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "poti:fog_abyss"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 6.0,
+    "fog_end": 88.0,
+    "fog_color": "#160b26",
+    "render_distance_type": "fixed"
+   },
+   "weather": {
+    "fog_start": 3.0,
+    "fog_end": 70.4,
+    "fog_color": "#160b26",
+    "render_distance_type": "fixed"
+   },
+   "water": {
+    "fog_start": 0.0,
+    "fog_end": 40.0,
+    "fog_color": "#2a1248",
+    "render_distance_type": "fixed"
+   }
+  }
+ }
+}

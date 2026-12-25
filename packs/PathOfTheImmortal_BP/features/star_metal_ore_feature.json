@@ -1,0 +1,22 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:ore_feature": {
+  "description": {
+   "identifier": "poti:star_metal_ore_feature"
+  },
+  "count": 3,
+  "replace_rules": [
+   {
+    "places_block": "poti:star_metal_ore",
+    "may_replace": [
+     "minecraft:stone",
+     "minecraft:deepslate",
+     "minecraft:granite",
+     "minecraft:diorite",
+     "minecraft:andesite",
+     "minecraft:tuff"
+    ]
+   }
+  ]
+ }
+}

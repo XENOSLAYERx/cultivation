@@ -1,0 +1,25 @@
+{
+ "format_version": "1.21.120",
+ "minecraft:client_biome": {
+  "description": {
+   "identifier": "poti:trial"
+  },
+  "components": {
+   "minecraft:sky_color": {
+    "sky_color": "#07060c"
+   },
+   "minecraft:fog_appearance": {
+    "fog_identifier": "poti:fog_trial"
+   },
+   "minecraft:water_appearance": {
+    "surface_color": "#101020"
+   },
+   "minecraft:grass_appearance": {
+    "color": "#444444"
+   },
+   "minecraft:foliage_appearance": {
+    "color": "#444444"
+   }
+  }
+ }
+}

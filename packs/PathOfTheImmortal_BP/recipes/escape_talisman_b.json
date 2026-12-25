@@ -1,0 +1,31 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:escape_talisman_b"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "poti:blank_talisman"
+   },
+   {
+    "item": "poti:cloud_mushroom"
+   },
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "poti:blank_talisman"
+   }
+  ],
+  "result": {
+   "item": "poti:escape_talisman",
+   "count": 1
+  }
+ }
+}

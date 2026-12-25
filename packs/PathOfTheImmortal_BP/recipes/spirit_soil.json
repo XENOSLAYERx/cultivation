@@ -1,0 +1,37 @@
+{
+ "format_version": "1.21.100",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "poti:spirit_soil"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "minecraft:dirt"
+   },
+   {
+    "item": "minecraft:dirt"
+   },
+   {
+    "item": "minecraft:dirt"
+   },
+   {
+    "item": "minecraft:dirt"
+   },
+   {
+    "item": "poti:spirit_stone"
+   }
+  ],
+  "unlock": [
+   {
+    "item": "minecraft:dirt"
+   }
+  ],
+  "result": {
+   "item": "poti:spirit_soil",
+   "count": 4
+  }
+ }
+}

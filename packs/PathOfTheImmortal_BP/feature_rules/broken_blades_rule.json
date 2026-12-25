@@ -1,0 +1,41 @@
+{
+ "format_version": "1.21.40",
+ "minecraft:feature_rules": {
+  "description": {
+   "identifier": "poti:broken_blades_rule",
+   "places_feature": "poti:broken_blades_feature"
+  },
+  "conditions": {
+   "placement_pass": "surface_pass",
+   "minecraft:biome_filter": [
+    {
+     "test": "has_biome_tag",
+     "operator": "==",
+     "value": "poti_battlefield"
+    }
+   ]
+  },
+  "distribution": {
+   "iterations": 3,
+   "scatter_chance": {
+    "numerator": 2,
+    "denominator": 3
+   },
+   "x": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   },
+   "y": "q.heightmap(v.worldx, v.worldz)",
+   "z": {
+    "distribution": "uniform",
+    "extent": [
+     0,
+     16
+    ]
+   }
+  }
+ }
+}
