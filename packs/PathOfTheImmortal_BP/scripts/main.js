@@ -26,6 +26,7 @@ import { startCraftMenus } from "./ui/craft.js";
 import { startTalk } from "./ui/talk.js";
 import { startCodex } from "./ui/codex.js";
 import { startHud } from "./ui/hud.js";
+import "./systems/commands.js";
 
 registerComponents();
 function start() {

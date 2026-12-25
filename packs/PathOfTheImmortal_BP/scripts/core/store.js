@@ -1,6 +1,6 @@
 // Player and world saves. One plain object per player, split into sections; each section is one dynamic property.
-// Only sections that changed are written, on a rolling autosave, on important moments and when the player leaves.
-import { world } from "@minecraft/server";
+// Only sections that changed are written: twice a second, when the player leaves and when the world closes.
+import { world, system } from "@minecraft/server";
 import { loop, report } from "./util.js";
 
 export const SAVE_VERSION = 1;
@@ -43,7 +43,7 @@ export function data(player) {
 }
 export function touch(player, ...sections) { const p = data(player); for (const s of sections) p.dirty.add(s); p.rt.statDirty = true; }
 export function save(player) {
-  const p = cache.get(player.id); if (!p) return;
+  const p = cache.get(player.id); if (!p?.dirty.size) return;
   for (const s of p.dirty) {
     const raw = JSON.stringify(p[s]);
     if (raw.length > MAX) { report(`save section ${s} is too large (${raw.length})`, "kept the previous save"); continue; }
@@ -68,8 +68,9 @@ export const touchWorld = () => { worldDirty = true; };
 export function saveWorld() { if (!W || !worldDirty) return; worldDirty = false; const raw = JSON.stringify(W), n = Math.max(1, Math.ceil(raw.length / MAX)); for (let i = 0; i < n; i++) world.setDynamicProperty(i ? "poti:world_" + i : "poti:world", raw.slice(i * MAX, i * MAX + MAX)); world.setDynamicProperty("poti:world_n", n); }
 
 export function startStore() {
-  let i = 0;
-  loop("autosave", 40, () => { const list = world.getAllPlayers(); if (list.length) save(list[i++ % list.length]); saveWorld(); });
+  // Twice a second, but only what changed: closing the game right after a breakthrough must never lose it.
+  loop("autosave", 10, () => { for (const p of world.getAllPlayers()) save(p); saveWorld(); });
+  system.beforeEvents.shutdown.subscribe(() => { try { for (const p of world.getAllPlayers()) save(p); saveWorld(); } catch (e) { report("save on shutdown", e); } });
   world.beforeEvents.playerLeave.subscribe((ev) => { try { save(ev.player); } catch (e) { report("save on leave", e); } });
   world.afterEvents.playerLeave.subscribe((ev) => forget(ev.playerId));
 }

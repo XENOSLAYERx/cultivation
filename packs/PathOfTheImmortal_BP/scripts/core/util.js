@@ -62,7 +62,9 @@ const benign = (e) => /Invalid|not valid|unloaded|Unloaded|outside of|LocationIn
 export function guard(where, fn) { return (...a) => { try { const r = fn(...a); if (r && typeof r.catch === "function") r.catch((e) => { if (!benign(e)) report(where, e); }); return r; } catch (e) { if (!benign(e)) report(where, e); } }; }
 export const later = (ticks, fn, where = "later") => system.runTimeout(guard(where, fn), Math.max(1, Math.round(ticks)));
 export const soon = (fn, where = "soon") => system.run(guard(where, fn));
-export const loop = (where, ticks, fn) => system.runInterval(guard(where, fn), ticks);
+export const loop = (where, ticks, fn) => { const f = guard(where, fn); return system.runInterval(() => { if (!CONFIG.debug) return f(); const t = Date.now(); f(); const c = (COST[where] ??= { ms: 0, n: 0, max: 0 }), d = Date.now() - t; c.ms += d; c.n++; if (d > c.max) c.max = d; }, ticks); };
+/** Milliseconds spent per loop while CONFIG.debug is on. */
+export const COST = /** @type {Record<string, {ms:number,n:number,max:number}>} */ ({});
 /** Runs fn(i) every `ticks`, `count` times. Returning false (or throwing) stops it. */
 export function every(ticks, count, fn, where = "every") {
   let i = 0; const run = () => { try { if (fn(i) === false || ++i >= count) system.clearRun(id); } catch (e) { system.clearRun(id); if (!benign(e)) report(where, e); } };
