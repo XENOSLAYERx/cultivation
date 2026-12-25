@@ -13,11 +13,11 @@ import { SECT, SECTS, RANKS } from "../data/sects.js";
 import { REALMS } from "../data/realms.js";
 import { REGION } from "../data/regions.js";
 import { ELEMENTS } from "../data/destiny.js";
-import { count, take, give, pay, purse, valueOf, bag, bare, giveStones } from "../core/inv.js";
+import { count, take, give, giveStack, pay, purse, valueOf, bag, bare, giveStones } from "../core/inv.js";
 import { offers, soonFrom, turnIns, accept, complete, rewardText, questColor, progress, endNpc, isActive } from "../systems/quests.js";
 import { canJoin, joinSect, leaveSect, nextRank, promote, missionsOf, missionText, missionHave, claimMission, stipend, lesson, libraryOf, borrow, bountyPool, takeBounty, claimBounty, mySect } from "../systems/sect.js";
 import { examine } from "../systems/destiny.js";
-import { artOf, isKnownHerb, identify, herbKnown } from "../systems/items.js";
+import { artOf, makeManual, loosePages, isKnownHerb, identify, herbKnown } from "../systems/items.js";
 import { learnRecipe, knowsRecipe } from "../systems/alchemy.js";
 import { sparWith, inDuel } from "../systems/duel.js";
 import { say, tip, addInjury, gainInsight, gainBody, addDeviation, alchemyRank } from "../systems/progress.js";
@@ -52,7 +52,7 @@ async function shop(p, n, kind, back) {
   await menu(p, { title: "§8" + n.name, back, body: `§7Your purse: §f${purse(p)}§7 spirit stones.${kind === "wandershop" ? "\n§7The cart is repacked every morning, and never the same way." : ""}`, rows: [{ text: "Sell", sub: "Anything a cultivator might want", icon: "trade", do: () => sell(p, n, again) }, ...rows.map((x) => ({ text: `${itemName(x.id)}${x.lot > 1 ? ` x${x.lot}` : ""}`, sub: `${x.price} spirit stones`, icon: icon(x.id), do: () => buy(p, x, again, async (k) => (pay(p, x.price * k) ? "" : "You cannot afford that.")) }))] });
 }
 async function buy(p, x, back, charge) {
-  const it = ITEM[x.id], unit = x.unit ?? "spirit stones"; const opts = it?.kind === "artifact" || it?.kind === "manual" ? [1] : [1, 5, 10]; const doBuy = async (k) => { const why = await charge(k); if (why) { say(p, "§c" + why); soundTo(p, "pulse_miss", 0.5); } else { give(p, x.id, x.lot * k); soundTo(p, "coin", 0.9); say(p, `§a+${x.lot * k} ${itemName(x.id)}`); } await back(); };
+  const it = ITEM[x.id], unit = x.unit ?? "spirit stones"; const opts = it?.kind === "artifact" || it?.kind === "manual" ? [1] : [1, 5, 10]; const doBuy = async (k) => { const why = await charge(k); if (why) { say(p, "§c" + why); soundTo(p, "pulse_miss", 0.5); } else { if (it?.kind === "manual") giveStack(p, makeManual(loosePages(p, it.grade).id)); else give(p, x.id, x.lot * k); soundTo(p, "coin", 0.9); say(p, `§a+${x.lot * k} ${itemName(x.id)}`); } await back(); };
   await menu(p, { title: `§8${itemName(x.id)}`, back, body: `${it ? `${RARITY[it.rarity].color}${RARITY[it.rarity].name}§r\n§7${it.lore}` : ""}\n\n§7You carry §f${count(p, x.id)}§7. Purse: §f${unit === "spirit stones" ? purse(p) : data(p).sect.contrib} ${unit}§7.`, rows: opts.map((k) => ({ text: `Buy ${x.lot * k}`, sub: `${x.price * k} ${unit}`, icon: "ok", do: () => doBuy(k) })) });
 }
 async function sell(p, n, back) {

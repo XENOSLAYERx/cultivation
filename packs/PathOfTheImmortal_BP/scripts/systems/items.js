@@ -23,13 +23,17 @@ export const artOf = (id) => (id.startsWith("method:") ? METHOD[id.slice(7)] : T
 export function makeManual(id) {
   const m = artOf(id), s = new ItemStack(`poti:manual_${m.grade}`, 1); s.setDynamicProperty("poti:tech", m.id); s.nameTag = `${TGRADES[m.grade].color}Manual: ${m.name}`; s.setLore([`§7${m.cat ? CATEGORIES[m.cat] + " technique" : "Cultivation method"} · ${ELEMENTS[m.el].color}${ELEMENTS[m.el].name}`, `§7Requires ${REALMS[m.realm].color}${REALMS[m.realm].name}`, `§7Study cost: §d${TGRADES[m.grade].insight} insight`]); return s;
 }
-export function artFromManual(stack) { const raw = stack.getDynamicProperty("poti:tech"); if (typeof raw === "string" && artOf(raw)) return artOf(raw); const g = ITEM[bare(stack.typeId)].grade; return pick([...TECHNIQUES, ...METHODS].filter((t) => t.grade === g && t.src !== "start") ?? []) ?? TECH.golden_bell; }
+/** What an unwritten manual of a grade turns out to hold: loose pages of common arts, never a secret of an inheritance, a guardian or a hidden quest. */
+export function loosePages(p, grade) {
+  const all = [...TECHNIQUES, ...METHODS].filter((t) => t.grade === grade && /^(shop|drop|bounty|sect:\w+:[0-2])/.test(t.src)); const fresh = all.filter((t) => !knows(p, t.id)), near = fresh.filter((t) => t.realm <= data(p).core.r + 1); return pick(near.length ? near : fresh.length ? fresh : all.length ? all : [TECH.golden_bell]);
+}
+export function artFromManual(p, stack) { const raw = stack.getDynamicProperty("poti:tech"); if (typeof raw === "string" && artOf(raw)) return artOf(raw); return loosePages(p, ITEM[bare(stack.typeId)].grade); }
 /** Shared rule for learning anything: realm first, then insight. Returns "" on success. */
 export function study(p, id, free = false) {
   const d = data(p), m = artOf(id); if (knows(p, m.id)) return "You already know this art."; if (d.core.r < m.realm) return `Your realm is too low. ${m.name} requires ${REALMS[m.realm].name}.`; const cost = free ? 0 : TGRADES[m.grade].insight; if (d.core.insight < cost) return `You need ${cost} insight to understand this (you have ${Math.floor(d.core.insight)}).`; d.core.insight -= cost; touch(p, "core"); learnTech(p, m.id); animate(p, "seal"); particle("rune_1", p.dimension, V.up(p.location, 1), { color: m.el, radius: 1.4 }); particle("qi_gather", p.dimension, p.location, { color: m.el, radius: 1.6 }); return "";
 }
 function useManual(p, stack) {
-  const m = artFromManual(stack), d = data(p); if (knows(p, m.id)) { if (!useHeld(p, stack.typeId)) return; if (TECH[m.id]) { gainMastery(p, m.id, 25 + TGRADES[m.grade].rank * 15); say(p, `§7You compare notes with yourself. ${m.name} mastery deepens.`); } else gainInsight(p, 8 + TGRADES[m.grade].rank * 5); return; }
+  const m = artFromManual(p, stack), d = data(p); if (!stack.getDynamicProperty("poti:tech")) { const w = makeManual(m.id); w.amount = 1; if (!useHeld(p, stack.typeId)) return; giveStack(p, w); say(p, `§7The loose pages fall into order: §f${m.name}§7. Open them again to study.`); return; } if (knows(p, m.id)) { if (!useHeld(p, stack.typeId)) return; if (TECH[m.id]) { gainMastery(p, m.id, 25 + TGRADES[m.grade].rank * 15); say(p, `§7You compare notes with yourself. ${m.name} mastery deepens.`); } else gainInsight(p, 8 + TGRADES[m.grade].rank * 5); return; }
   const why = study(p, m.id); if (why) { say(p, `${TGRADES[m.grade].color}${m.name}§r §7- ${m.desc}\n§c${why}`); soundTo(p, "page", 0.5, 0.7); return; } useHeld(p, stack.typeId); void d;
 }
 

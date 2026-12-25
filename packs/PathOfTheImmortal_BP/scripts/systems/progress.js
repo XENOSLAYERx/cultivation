@@ -73,7 +73,8 @@ export function gainMastery(p, id, v) {
 }
 export function gainIntent(p, v, quiet = true) {
   if (!(v > 0)) return; const d = data(p), st = stats(p); const b = intentLevel(d.tech.intent); d.tech.intent += v * (1 + st.intent) * CONFIG.masteryRate; d.dirty.add("tech"); const a = intentLevel(d.tech.intent); if (!quiet) say(p, `§f+${round(v)} sword intent`);
-  if (a > b) { d.rt.statDirty = true; actionTitle(p, "§f" + INTENT_LEVELS[a].name, "§7the sword listens a little closer", 6, 40, 14); soundTo(p, "sword_draw"); model("sword", p.dimension, { ...p.location, y: p.location.y + 3 }, { size: 1.4, life: 2.4, color: "sword", motion: "spin", speed: 3 }); emit("intent", p, a); if (a === 3 && !d.tech.path) say(p, "§bFive sword paths open before you. §7Codex > Sword to walk one."); if (a >= 7 && !("sword_domain" in d.tech.known) && d.core.r >= 5) learnTech(p, "sword_domain"); }
+  if (a > b) { d.rt.statDirty = true; actionTitle(p, "§f" + INTENT_LEVELS[a].name, "§7the sword listens a little closer", 6, 40, 14); soundTo(p, "sword_draw"); model("sword", p.dimension, { ...p.location, y: p.location.y + 3 }, { size: 1.4, life: 2.4, color: "sword", motion: "spin", speed: 3 }); emit("intent", p, a); if (a === 3 && !d.tech.path) say(p, "§bFive sword paths open before you. §7Codex > Sword to walk one."); }
+  if (a >= 7 && d.core.r >= 5 && !("sword_domain" in d.tech.known)) learnTech(p, "sword_domain");
 }
 
 // ---------------------------------------------------------------- body tempering
